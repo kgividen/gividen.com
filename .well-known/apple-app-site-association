@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["CKBRKJ257J.com.netsmartcompany.myBudget"],
+        "components": [{ "/": "/plaid/*" }]
+      }
+    ]
+  }
+}
