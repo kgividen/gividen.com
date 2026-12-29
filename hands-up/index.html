@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hands Up!</title>
+<meta name="description" content="A family guessing game about the roller coasters and rides at six theme parks.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#CBE6F4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Hands Up!">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+@font-face{font-family:Bungee;font-weight:400;font-display:swap;src:url(fonts/bungee-400.woff2)}
+@font-face{font-family:Barlow;font-weight:500;font-display:swap;src:url(fonts/barlow-500.woff2)}
+@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(fonts/barlow-600.woff2)}
+@font-face{font-family:Barlow;font-weight:700;font-display:swap;src:url(fonts/barlow-700.woff2)}
+:root{color-scheme:light;--ink:#18244F;--sky:#CBE6F4;--sun:#FFC531;--red:#C8281F;--line:#D5DDEA;--sign:Bungee,"Arial Black",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sky);color:var(--ink);font:500 17px/1.3 Barlow,"Arial Narrow",sans-serif;-webkit-text-size-adjust:100%;overflow-x:clip}
+h1,h2,p{margin:0}
+h1,.sign{font-family:var(--sign);font-weight:400;line-height:1.05}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--sun);outline-offset:-3px;box-shadow:inset 0 0 0 5px var(--ink)}
+[hidden]{display:none!important}
+.app{max-width:480px;min-height:100dvh;margin:0 auto;background:#fff;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom)}
+.big{width:100%;height:60px;border-radius:12px;background:var(--sun);font:400 22px var(--sign);flex:none}
+.box{flex:none;width:28px;height:28px;border-radius:6px;border:2px solid currentColor;display:grid;place-items:center}
+.box svg{width:20px;height:20px;visibility:hidden}
+[aria-pressed=true] .box svg{visibility:visible}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#home header{position:relative;background:var(--sky);height:calc(240px + env(safe-area-inset-top));padding:calc(22px + env(safe-area-inset-top)) 20px 0;overflow:hidden;flex:none}
+#home header svg{position:absolute;left:0;bottom:0;width:100%;height:auto}
+#home header h1{font-size:46px;position:relative}
+#home header p{font-size:18px;font-weight:600;margin-top:4px;position:relative}
+.lead{padding:12px 20px 10px}
+.lead h2{font-size:19px}
+.park{display:flex;color:#fff;background:var(--c);transition:background .15s}
+.park .go{flex:1;text-align:left;padding:10px 0 10px 20px;min-height:62px}
+.park b{display:block;font-size:19px;line-height:1.2}
+.park .go span{display:block;font-size:15px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.park .tog{width:68px;display:grid;place-items:center}
+.park .box{background:#fff;border-color:#fff;color:var(--ink)}
+.park.off{background:#E9EDF4;color:var(--ink)}
+.park.off .box{border-color:var(--ink)}
+.opts{padding:14px 20px;display:grid;gap:12px;margin-top:auto}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.row b{font-size:18px}
+.seg{display:flex;gap:6px}
+.seg button,.pill{height:44px;padding:0 13px;border:2px solid var(--ink);border-radius:8px;font-weight:700;background:#fff}
+.seg [aria-pressed=true],.pill[aria-pressed=true]{background:var(--ink);color:#fff}
+#tiltNote{font-size:16px}
+</style>
+<main id="home" class="app">
+<header>
+<svg aria-hidden="true" viewBox="0 84 390 140">
+<defs><clipPath id="under"><path d="M-10 206C40 206 60 146 112 146S170 206 210 206S262 126 312 126S372 196 402 200V230H-10Z"/></clipPath></defs>
+<g clip-path="url(#under)" stroke="#fff" stroke-width="4"><path d="M22 100V230M52 100V230M82 100V230M112 100V230M142 100V230M172 100V230M242 100V230M272 100V230M312 100V230M342 100V230M372 100V230"/><path d="M52 230L82 150M112 146L142 230M242 230L272 140M312 126L342 230" stroke-width="2.5"/></g>
+<g fill="none" stroke="#C8281F"><path d="M-10 206C40 206 60 146 112 146S170 206 210 206S262 126 312 126S372 196 402 200" stroke-width="11" stroke-dasharray="3 8"/><path d="M-10 206C40 206 60 146 112 146S170 206 210 206S262 126 312 126S372 196 402 200" stroke-width="4"/></g>
+<g transform="translate(312 119)"><path d="M-36 -8L-39 -27M-20 -10L-18 -29M-8 -12L-10 -31M8 -12L10 -31M20 -10L18 -29M36 -8L39 -27" stroke="#18244F" stroke-width="3" stroke-linecap="round"/><g fill="#18244F"><circle cx="-28" cy="-16" r="5.5"/><circle cy="-19" r="5.5"/><circle cx="28" cy="-16" r="5.5"/></g><g fill="#FFC531"><rect x="-40" y="-10" width="24" height="14" rx="4" transform="rotate(-9 -28 -3)"/><rect x="-12" y="-13" width="24" height="14" rx="4"/><rect x="16" y="-10" width="24" height="14" rx="4" transform="rotate(9 28 -3)"/></g></g>
+</svg>
+<h1>Hands Up!</h1>
+<p>Guess the ride from our 2026 parks</p>
+</header>
+<div class="lead"><h2>Parks in this round</h2><p>Tap a park to choose its rides</p></div>
+<div id="parks"></div>
+<div class="opts">
+<div class="row"><b>Round</b><div class="seg" id="secs" role="group" aria-label="Round length"><button data-s="60">60 sec</button><button data-s="90">90 sec</button><button data-s="120">2 min</button></div></div>
+<div class="row"><p id="tiltNote">Checking for tilt…</p><button class="pill" id="sound">Sound</button></div>
+</div>
+<div class="bar" style="margin-top:0"><button class="big" id="start">Start round</button></div>
+</main>
+
+<style>
+#edit header{background:var(--c);color:#fff;padding:calc(8px + env(safe-area-inset-top)) 20px 16px}
+#edit header button{height:44px;font-weight:600;font-size:18px;text-decoration:underline;text-underline-offset:3px}
+#edit h1{font-size:32px}
+#edit header p{font-weight:600;margin-top:4px}
+.grp{display:flex;justify-content:space-between;align-items:center;padding:14px 20px 0}
+.grp h2{font-size:18px}
+.grp button{height:44px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.ride{width:100%;min-height:50px;padding:6px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;font-size:19px;font-weight:600;border-bottom:1px solid var(--line);color:#5B6480}
+.ride[aria-pressed=true]{color:var(--ink)}
+.ride[aria-pressed=true] .box{background:var(--c);border-color:var(--c);color:#fff}
+.bar{position:sticky;bottom:0;background:#fff;border-top:2px solid var(--ink);padding:12px 20px calc(14px + env(safe-area-inset-bottom));display:grid;gap:10px;margin-top:auto}
+.bar form{display:flex;gap:8px}
+.bar input{flex:1;height:48px;border:2px solid var(--ink);border-radius:8px;padding:0 12px;font-size:18px;background:#fff}
+.bar form button{background:var(--ink);color:#fff;font-weight:700;border-radius:8px;padding:0 20px}
+</style>
+<main id="edit" class="app" hidden>
+<header><button id="back">All parks</button><h1 id="eName"></h1><p>Uncheck anything your family didn’t ride</p></header>
+<div id="rides"></div>
+<div class="bar"><form id="add"><input id="newRide" aria-label="Add a ride" placeholder="Add a ride we missed" maxlength="50" autocomplete="off" enterkeyhint="done"><button>Add</button></form><button class="big" id="done">Done</button></div>
+</main>
+
+<style>
+#stage{position:fixed;left:0;top:0;width:100vw;height:100dvh;container-type:size;overflow:hidden;user-select:none;-webkit-user-select:none;background:var(--sky)}
+@media (orientation:portrait) and (max-width:600px){#stage{width:100dvh;height:100vw;transform-origin:0 0;transform:translateX(100vw) rotate(90deg)}}
+#stage>div{position:absolute;inset:0}
+#ready{display:flex;background:var(--sky)}
+#ready section{flex:1;padding:0 3cqw 0 6cqw;display:flex;flex-direction:column;justify-content:center;gap:7cqh}
+#ready h1{font-size:min(5.2cqw,12cqh)}
+#ready .how{display:flex;gap:4cqw}
+#ready .how div{display:flex;align-items:center;gap:1.4cqw;font-size:min(2.7cqw,6.4cqh);font-weight:600;line-height:1.2}
+#ready .how svg{height:21cqh;width:auto;flex:none}
+#ready aside{width:32cqw;background:var(--sun);display:grid;place-items:center;font-size:62cqh;line-height:1}
+#play{background:var(--c);color:#fff;display:flex;flex-direction:column}
+#play .half{position:absolute;top:0;bottom:0;width:50%}
+#play .top{position:relative;display:flex;justify-content:space-between;align-items:center;padding:3cqh 5cqw 0;font-size:max(18px,6cqh);font-weight:700;pointer-events:none}
+#play .top>*{flex:1}
+#play .top button{pointer-events:auto;flex:none;height:44px;padding:0 16px;font-size:17px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+#left{font-size:max(26px,10cqh);text-align:right;color:var(--sun);font-variant-numeric:tabular-nums}
+#name{flex:1;margin:0 4cqw;display:grid;place-items:center;text-align:center;pointer-events:none;position:relative;overflow:hidden}
+#name span{line-height:1;text-wrap:balance;max-width:100%}
+#taps{position:relative;display:flex;justify-content:space-between;padding:0 5cqw;font-size:max(17px,5.6cqh);font-weight:700;pointer-events:none}
+#track{overflow:visible;display:block;width:100%;height:27cqh;flex:none;pointer-events:none;position:relative}
+#flash{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2cqh;text-align:center;padding:0 4cqw}
+#flash svg{height:24cqh;width:auto}
+#flash h1{font-size:min(15cqw,34cqh)}
+#flash p{font-size:min(4cqw,8cqh);font-weight:700}
+#flash.yes{background:var(--sun)}
+#flash.no,#flash.end{background:var(--ink);color:#fff}
+#flash:not(.yes) svg{display:none}
+</style>
+<main id="stage" hidden>
+<div id="ready"><section><h1>Phone on your forehead</h1>
+<div class="how" id="howTilt"><div><svg aria-hidden="true" viewBox="0 0 84 76"><circle cx="26" cy="46" r="19" fill="#18244F"/><path d="M42 46L51 53L41 57Z" fill="#18244F"/><rect x="43" y="12" width="9" height="34" rx="3.5" fill="#FFC531" stroke="#18244F" stroke-width="3" transform="rotate(12 47 44)"/><path d="M62 8C73 13 78 24 76 38M67 31L76 40L82 28" fill="none" stroke="#C8281F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tilt forward<br>if you got it</span></div><div><svg aria-hidden="true" viewBox="0 0 60 76"><circle cx="26" cy="46" r="19" fill="#18244F"/><path d="M42 46L51 53L41 57Z" fill="#18244F"/><rect x="43" y="12" width="9" height="34" rx="3.5" fill="#FFC531" stroke="#18244F" stroke-width="3" transform="rotate(-12 47 44)"/><path d="M38 6C26 2 14 6 6 16M5 4L5 17L18 16" fill="none" stroke="#C8281F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tilt backward<br>if you didn’t</span></div></div>
+<div class="how" id="howTap"><div><span>Hint givers tap the screen:<br>right side for got it, left side to pass</span></div></div>
+</section><aside class="sign" id="count" aria-live="assertive">3</aside></div>
+<div id="play"><button class="half" id="tapNo" style="left:0" aria-label="Pass"></button><button class="half" id="tapYes" style="right:0" aria-label="Got it"></button>
+<div class="top"><span id="pName"></span><button id="quit">End round</button><span class="sign" id="left"></span></div>
+<div id="name"><span class="sign"></span></div>
+<div id="taps" aria-hidden="true"><span>Tap here to pass</span><span>Tap here for got it</span></div>
+<svg id="track" aria-hidden="true" viewBox="0 280 844 110" preserveAspectRatio="xMidYMax slice"><defs><clipPath id="under2"><path d="M-10 376C60 376 90 336 130 336S190 376 230 376S290 316 338 316S400 378 450 378S520 330 566 330S640 378 690 378S780 344 860 344V400H-10Z"/></clipPath></defs><path clip-path="url(#under2)" stroke="#fff" stroke-opacity=".45" stroke-width="3" d="M70 280V400M100 280V400M130 280V400M160 280V400M278 280V400M308 280V400M338 280V400M368 280V400M398 280V400M506 280V400M536 280V400M566 280V400M596 280V400M626 280V400M750 280V400M780 280V400M810 280V400M840 280V400"/><path id="rail" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="5" d="M-10 376C60 376 90 336 130 336S190 376 230 376S290 316 338 316S400 378 450 378S520 330 566 330S640 378 690 378S780 344 860 344"/><path id="ridden" fill="none" stroke="#FFC531" stroke-width="7" d="M-10 376C60 376 90 336 130 336S190 376 230 376S290 316 338 316S400 378 450 378S520 330 566 330S640 378 690 378S780 344 860 344"/><g id="train"></g></svg>
+</div>
+<div id="flash"><svg aria-hidden="true" viewBox="-60 -42 120 50"><path d="M-43 -9L-46 -34M-23 -9L-20 -34M-10 -9L-13 -34M10 -9L13 -34M23 -9L20 -34M43 -9L46 -34" stroke="#18244F" stroke-width="3.5" stroke-linecap="round"/><g fill="#18244F"><circle cx="-33" cy="-17" r="6"/><circle cy="-17" r="6"/><circle cx="33" cy="-17" r="6"/></g><g fill="#C8281F"><rect x="-48" y="-10" width="30" height="16" rx="5"/><rect x="-15" y="-10" width="30" height="16" rx="5"/><rect x="18" y="-10" width="30" height="16" rx="5"/></g></svg><h1></h1><p></p></div>
+</main>
+
+<style>
+#over header{background:var(--sun);padding:calc(22px + env(safe-area-inset-top)) 20px 18px;display:flex;align-items:center;gap:18px}
+#over header span{font-size:104px;line-height:.9}
+#over h1{font-size:29px}
+#lists{padding:0 20px 12px}
+#lists h2{font-size:18px;margin:16px 0 2px}
+#lists div{min-height:44px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:6px 0}
+#lists i{width:14px;height:26px;flex:none;background:var(--c)}
+#lists b{flex:1;font-size:19px;font-weight:600;line-height:1.2}
+#lists small{font-size:15px;color:#4A5474}
+#over .bar{border:0;justify-items:center;gap:2px}
+#over .big{background:var(--ink);color:#fff}
+#change{height:44px;font-weight:600;font-size:18px;text-decoration:underline;text-underline-offset:3px}
+</style>
+<main id="over" class="app" hidden>
+<header><span class="sign" id="score">0</span><h1 id="scoreWord">rides guessed</h1></header>
+<div id="lists"></div>
+<div class="bar"><button class="big" id="again">Next guesser</button><button id="change">Change parks</button></div>
+</main>
+<video id="awake" playsinline loop aria-hidden="true" tabindex="-1" style="position:fixed;left:0;bottom:0;width:1px;height:1px;opacity:.01;pointer-events:none" src="data:video/mp4;base64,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AAAKsQAACtIAAAr+AAALKgAAC1cAAAuFAAALsQAAC9kAAAwGAAAAGnNncGQBAAAAcm9sbAAAAAIAAAAB//8AAAAcc2JncAAAAAByb2xsAAAAAQAAAFAAAAABAAAAYnVkdGEAAABabWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAbWRpcmFwcGwAAAAAAAAAAAAAAAAtaWxzdAAAACWpdG9vAAAAHWRhdGEAAAABAAAAAExhdmY2MC4xNi4xMDEAAAAIZnJlZQAABJptZGF0AAACtwYF//+z3EXpvebZSLeWLNgg2SPu73gyNjQgLSBjb3JlIDE2NCByMzEwOCAzMWUxOWY5IC0gSC4yNjQvTVBFRy00IEFWQyBjb2RlYyAtIENvcHlsZWZ0IDIwMDMtMjAyMyAtIGh0dHA6Ly93d3cudmlkZW9sYW4ub3JnL3gyNjQuaHRtbCAtIG9wdGlvbnM6IGNhYmFjPTEgcmVmPTEgZGVibG9jaz0xOjA6MCBhbmFseXNlPTB4MzoweDMgbWU9aGV4IHN1Ym1lPTIgcHN5PTEgcHN5X3JkPTEuMDA6MC4wMCBtaXhlZF9yZWY9MCBtZV9yYW5nZT0xNiBjaHJvbWFfbWU9MSB0cmVsbGlzPTAgOHg4ZGN0PTEgY3FtPTAgZGVhZHpvbmU9MjEsMTEgZmFzdF9wc2tpcD0xIGNocm9tYV9xcF9vZmZzZXQ9MCB0aHJlYWRzPTEgbG9va2FoZWFkX3RocmVhZHM9MSBzbGljZWRfdGhyZWFkcz0wIG5yPTAgZGVjaW1hdGU9MSBpbnRlcmxhY2VkPTAgYmx1cmF5X2NvbXBhdD0wIHN0aXRjaGFibGU9MSBjb25zdHJhaW5lZF9pbnRyYT0wIGJmcmFtZXM9MyBiX3B5cmFtaWQ9MiBiX2FkYXB0PTEgYl9iaWFzPTAgZGlyZWN0PTEgd2VpZ2h0Yj0xIG9wZW5fZ29wPTAgd2VpZ2h0cD0xIGtleWludD0yNTAga2V5aW50X21pbj0xIHNjZW5lY3V0PTQwIGludHJhX3JlZnJlc2g9MCByY19sb29rYWhlYWQ9MTAgcmM9Y3JmIG1idHJlZT0xIGNyZj0yMy4wIHFjb21wPTAuNjAgcXBtaW49MCBxcG1heD02OSBxcHN0ZXA9NCBpcF9yYXRpbz0xLjQwIGFxPTE6MS4wMACAAAAAEmWIhAAa/+z/wlX/2PZEor//8QAAAAhBmiQYg1/+8N4CAExhdmM2MC4zMS4xMDIAAjBADgAAAAhBnkJCDP+MgQEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHAAAACAGeYUQY/5KAARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcAAAAIAZ5jRBj/koEBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwAAAAlBmmg0TEGf/vEBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwAAAApBnoZFESwZ/4yBARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcAAAAIAZ6lRBj/koEBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHAAAACAGep0QY/5KAARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcAAAAJQZqpNExBj/7wARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAH"></video>
+
+<script>
+{
+// Ride lists. A leading "-" means the ride starts unchecked.
+const PARKS = [
+  { id: 'mm', name: 'Magic Mountain', short: 'Magic Mountain', c: '#C8281F',
+    coasters: ['X2', 'Tatsu', 'Twisted Colossus', 'Goliath', 'Full Throttle', 'West Coast Racers', 'Wonder Woman: Flight of Courage', 'Viper', 'The Riddler’s Revenge', 'Scream!', 'Batman: The Ride', 'Ninja', 'Revolution', 'Apocalypse', 'Gold Rusher'],
+    rides: ['Lex Luthor: Drop of Doom', 'CraZanity', 'Justice League: Battle for Metropolis', 'Jet Stream', 'Roaring Rapids', 'Teen Titans Turbo Spin', 'Swashbuckler', 'Buccaneer', 'Jammin’ Bumpers', 'Grand Carousel', '-Dive Devil', '-Pacific Speedway'],
+    kids: ['Road Runner Express', 'Canyon Cruiser', 'Daffy’s Forest Four-Wheelers', 'Funny Flyers', 'Looney Ballooneys', 'Merrie Melodies Merrie Go Round', 'Sylvester’s Pounce and Bounce', 'Taz’s Tasmanian Train Tours', 'Camp Bus'] },
+  { id: 'kbf', name: 'Knott’s Berry Farm', short: 'Knott’s', c: '#7A2459',
+    coasters: ['GhostRider', 'HangTime', 'Xcelerator', 'Silver Bullet', 'MonteZOOMa: The Forbidden Fortress', 'Jaguar!', 'Pony Express', 'Sierra Sidewinder', 'Coast Rider'],
+    rides: ['Timber Mountain Log Ride', 'Calico Mine Ride', 'Calico River Rapids', 'Knott’s Bear-y Tales: Return to the Fair', 'Supreme Scream', 'Sol Spin', 'La Revolución', 'Los Voladores', 'Dragon Swing', 'Hat Dance', 'Carrusel de California', 'Pacific Scrambler', 'Surfside Gliders', 'Wheeler Dealer Bumper Cars', 'Wipeout'],
+    kids: ['Snoopy’s Tenderpaw Twister Coaster', 'Balloon Race', 'Camp Snoopy’s Off-Road Rally', 'Charlie Brown’s Kite Flyer', 'Flying Ace', 'Grand Sierra Railroad', 'Linus Launcher', 'Pig Pen’s Mud Buggies', 'Rapid River Run', 'Sally’s Swing Along'] },
+  { id: 'cp', name: 'Cedar Point', short: 'Cedar Point', c: '#1D4FB8',
+    coasters: ['Steel Vengeance', 'Millennium Force', 'Maverick', 'Top Thrill 2', 'Siren’s Curse', 'Raptor', 'GateKeeper', 'Valravn', 'Magnum XL-200', 'Rougarou', 'Gemini', 'Iron Dragon', 'Wild Mouse', 'Corkscrew', 'Blue Streak', 'Cedar Creek Mine Ride'],
+    rides: ['Power Tower', 'WindSeeker', 'MaXair', 'Skyhawk', 'Pipe Scream', 'Thunder Canyon', 'Cedar Downs Racing Derby', 'Giant Wheel', 'Sky Ride', 'Cedar Point & Lake Erie Railroad', 'Lake Erie Eagles', 'Matterhorn', 'Super Himalaya', 'Troika', 'Calypso', 'Ocean Motion', 'Wave Swinger', 'Atomic Scrambler', 'Dodgem', 'Cadillac Cars', 'Midway Carousel', '-SlingShot'],
+    kids: ['Woodstock Express', 'Wilderness Run', '4x4’s', 'Balloon Race', 'Camp Bus', 'Charlie Brown’s Wind-Up', 'Dune Buggies', 'Flying Ace Balloon Race', 'Helicopters', 'Kiddy Kingdom Carousel', 'Kite Eating Tree', 'Linus’ Beetle Bugs', 'Motorcycles', 'Mustangs', 'Peanuts 500', 'Peanuts Road Rally', 'Police Cars', 'Red Baron', 'Rock, Spin & Turn', 'Roto Whip', 'Sky Fighters', 'Snoopy’s Deep Sea Divers', 'Snoopy’s Express Railroad', 'Snoopy’s Space Race', 'Space Age', 'Woodstock’s Airmail', 'Woodstock’s Whirlybirds'] },
+  { id: 'wof', name: 'Worlds of Fun, Kansas City', short: 'Worlds of Fun', c: '#0B7346',
+    coasters: ['Mamba', 'Prowler', 'Zambezi Zinger', 'Timber Wolf', 'Patriot', 'Spinning Dragons', 'Boomerang'],
+    rides: ['Detonator', 'SteelHawk', 'Viking Voyager', 'Fury of the Nile', 'Zulu', 'Sea Dragon', 'Nordic Chaser', 'Bamboozler', 'Cyclone Sam’s', 'Mustang Runner', 'Fjörd Fjärlane', 'Flying Dutchman', 'Scandi Scrambler', 'Autobahn', 'Le TaxiTour', 'Skyliner', 'Grand Carrousel', 'Worlds of Fun Railroad', '-RipCord'],
+    kids: ['Beagle Brigade Airfield', 'Camp Bus', 'Charlie Brown’s Windup', 'Flying Ace Balloon Race', 'Kite Eating Tree', 'Linus Launcher', 'Lucy’s Tugboat', 'Peanuts 500', 'Peanuts Road Rally', 'Sally’s Swing Set', 'Snoopy vs. Red Baron', 'Snoopy’s Junction', 'Snoopy’s Rocket Express', 'Snoopy’s Space Buggies', 'Woodstock Gliders', 'Woodstock Whirlybirds'] },
+  { id: 'stl', name: 'Six Flags St. Louis', short: 'St. Louis', c: '#0A6C7D',
+    coasters: ['The Boss', 'American Thunder', 'Screamin’ Eagle', 'Mr. Freeze: Reverse Blast', 'Batman: The Ride', 'Ninja', 'Pandemonium', 'River King Mine Train', 'Boomerang', 'Rookie Racer'],
+    rides: ['Thunder River', 'Log Flume', 'Justice League: Battle for Metropolis', 'SkyScreamer', 'Joker: Carnival of Chaos', 'Catwoman Whip', 'Supergirl: Sky Flyer', 'Fireball', 'Spinsanity', 'Shazam!', 'Colossus', 'Buccaneer', 'Grand Ole Carousel', 'Tommy G. Robertson Railroad'],
+    kids: ['Bugs Bunny Ranger Pilots', 'Daffy Duck Stars on Parade', 'Elmer Fudd Weather Balloons', 'Foghorn Leghorn National Park Railway', 'Marvin the Martian Camp Invasion', 'Taz’s Twisters', 'Tweety Twee House', 'Yosemite Sam Tugboat Tailspin'] },
+  { id: 'tex', name: 'Six Flags Over Texas', short: 'Texas', c: '#B84A0A',
+    coasters: ['New Texas Giant', 'Titan', 'Tormenta Rampaging Run', 'Mr. Freeze', 'Batman: The Ride', 'The Joker', 'Aquaman: Power Wave', 'Judge Roy Scream', 'Runaway Mountain', 'Runaway Mine Train', 'Pandemonium', '-Shock Wave'],
+    rides: ['Superman: Tower of Power', 'Texas SkyScreamer', 'Riddler Revenge', 'Roaring Rapids', 'El Aserradero Log Flume', 'Pirates of Speelunker Cave', 'Justice League: Battle for Metropolis', 'Catwoman Whip', 'Gunslinger', 'El Sombrero', 'Rodeo', 'Sidewinder', 'Batwing', 'La Fiesta de las Tazas', 'Oil Derrick', 'Silver Star Carousel', 'Six Flags & Texas Railroad', '-Dive Bomber Alley', '-Six Flags Speedway'],
+    kids: ['Mini Mine Train', 'Wile E. Coyote’s Grand Canyon Blaster', 'Boot Scootin’', 'Bugs Bunny Cloud Bouncer', 'Caddo Lake Barge', 'Cloud Bouncer', 'Daffy Duck Bucket Blasters', 'Dino Off-Road Adventure', 'Marvin the Martian Space Rockets', 'Speedy Gonzales’ Truckin’ Across America', 'Sylvester and Tweety Pounce and Bounce', 'Taz Tornado Swings'] }
+];
+const GROUPS = [['coasters', 'Roller coasters'], ['rides', 'Other rides'], ['kids', 'Kiddie rides'], ['mine', 'Added by you']];
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const CHECK = '<span class="box"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5L8 15.5L17 5" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+
+// ---- saved choices (this phone only)
+const KEY = 'hands-up-v1';
+let S = { parksOff: [], pick: {}, mine: {}, sec: 60, sound: true, seen: [] };
+try { S = { ...S, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+const ridesOf = (p, g) => (g === 'mine' ? S.mine[p.id] || [] : p[g]).map((raw) => {
+  const name = raw.replace(/^-/, ''), key = p.id + '|' + name;
+  return { name, key, park: p, on: S.pick[key] ?? (g !== 'kids' && !(g !== 'mine' && raw[0] === '-')) };
+});
+const allRides = (p) => GROUPS.flatMap(([g]) => ridesOf(p, g));
+const picked = (p) => allRides(p).filter((r) => r.on);
+const parkOn = (p) => !S.parksOff.includes(p.id) && picked(p).length > 0;
+
+const show = (id) => { for (const m of ['home', 'edit', 'stage', 'over']) $(m).hidden = m !== id; scrollTo(0, 0); };
+
+// ---- home
+const home = () => {
+  $('parks').innerHTML = PARKS.map((p) => {
+    const r = picked(p), on = parkOn(p);
+    return `<div class="park${on ? '' : ' off'}" style="--c:${p.c}"><button class="go" data-edit="${p.id}"><b>${esc(p.name)}</b><span>${r.length ? r.length + (r.length === 1 ? ' ride: ' : ' rides: ') + esc(r.slice(0, 4).map((x) => x.name).join(', ')) : 'No rides picked'}</span></button><button class="tog" data-tog="${p.id}" aria-pressed="${on}" aria-label="Include ${esc(p.name)}">${CHECK}</button></div>`;
+  }).join('');
+  for (const b of $('secs').children) b.setAttribute('aria-pressed', +b.dataset.s === S.sec);
+  $('sound').setAttribute('aria-pressed', S.sound);
+  $('sound').textContent = S.sound ? 'Sound on' : 'Sound off';
+  const any = PARKS.some(parkOn);
+  $('start').disabled = !any;
+  $('start').textContent = any ? 'Start round' : 'Pick a park';
+};
+$('parks').onclick = (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.dataset.edit) return openPark(b.dataset.edit);
+  const id = b.dataset.tog, p = PARKS.find((x) => x.id === id);
+  if (!picked(p).length) return openPark(id);
+  S.parksOff = S.parksOff.includes(id) ? S.parksOff.filter((x) => x !== id) : [...S.parksOff, id];
+  save(); home();
+  document.querySelector(`[data-tog="${id}"]`).focus({ preventScroll: true });
+};
+$('secs').onclick = (e) => { const s = +e.target.dataset.s; if (s) { S.sec = s; save(); home(); } };
+$('sound').onclick = () => { S.sound = !S.sound; save(); home(); if (S.sound) { wakeAudio(); beep(880, 0, .12); } };
+
+// ---- edit a park
+let cur = null;
+const openPark = (id) => { cur = PARKS.find((p) => p.id === id); $('edit').style.setProperty('--c', cur.c); $('eName').textContent = cur.name; drawRides(); show('edit'); };
+const drawRides = () => {
+  $('rides').innerHTML = GROUPS.map(([g, label]) => {
+    const r = ridesOf(cur, g);
+    if (!r.length) return '';
+    return `<div class="grp"><h2>${label}</h2><button data-all="${g}">${r.every((x) => x.on) ? 'Uncheck all' : 'Check all'}</button></div>` +
+      r.map((x) => `<button class="ride" data-key="${esc(x.key)}" aria-pressed="${x.on}">${esc(x.name)}${CHECK}</button>`).join('');
+  }).join('');
+};
+$('rides').onclick = (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.dataset.all) { const r = ridesOf(cur, b.dataset.all), to = !r.every((x) => x.on); r.forEach((x) => { S.pick[x.key] = to; }); }
+  else S.pick[b.dataset.key] = b.getAttribute('aria-pressed') !== 'true';
+  save();
+  const sel = b.dataset.all ? `[data-all="${b.dataset.all}"]` : `[data-key="${CSS.escape(b.dataset.key)}"]`;
+  drawRides();
+  $('rides').querySelector(sel)?.focus({ preventScroll: true });
+};
+$('add').onsubmit = (e) => {
+  e.preventDefault();
+  const name = $('newRide').value.trim().replace(/^-+/, '');
+  if (!name) return;
+  const dup = allRides(cur).find((r) => r.name.toLowerCase() === name.toLowerCase());
+  const key = dup ? dup.key : cur.id + '|' + name;
+  if (!dup) S.mine[cur.id] = [...(S.mine[cur.id] || []), name];
+  S.pick[key] = true;
+  save(); $('newRide').value = ''; drawRides();
+  $('rides').querySelector(`[data-key="${CSS.escape(key)}"]`)?.scrollIntoView({ block: 'center' });
+};
+$('back').onclick = $('done').onclick = () => { home(); show('home'); };
+
+// ---- sound and screen
+let ac = null;
+const wakeAudio = () => { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); } catch (e) {} };
+const beep = (f, at, len, type = 'triangle') => {
+  if (!S.sound || !ac) return;
+  const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + at;
+  o.type = type; o.frequency.value = f;
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.35, t + .015); g.gain.exponentialRampToValueAtTime(.0001, t + len);
+  o.connect(g).connect(ac.destination); o.start(t); o.stop(t + len + .02);
+};
+const SND = {
+  tick: () => beep(660, 0, .09), go: () => beep(1046, 0, .3),
+  yes: () => { beep(784, 0, .12); beep(1175, .1, .28); },
+  no: () => { beep(294, 0, .14, 'sawtooth'); beep(220, .13, .24, 'sawtooth'); },
+  end: () => { [880, 698, 523].forEach((f, i) => beep(f, i * .18, .24)); }
+};
+let lock = null;
+const keepAwake = () => {
+  const clip = () => { $('awake').play().catch(() => {}); };
+  if (navigator.wakeLock) navigator.wakeLock.request('screen').then((l) => { if (G.phase === 'off') l.release(); else lock = l; }).catch(clip);
+  else clip();
+};
+const letSleep = () => { $('awake').pause(); lock?.release().catch(() => {}); lock = null; };
+
+// ---- tilt
+// state: 'off' (not possible here), 'ask' (viewer must allow it), 'on'
+const T = { state: 'off', live: false, u: 0, listening: false };
+const HAS = typeof DeviceOrientationEvent !== 'undefined';
+const note = (txt, btn) => { $('tiltNote').textContent = txt; };
+const readTilt = async () => {
+  const touch = matchMedia('(pointer: coarse)').matches;
+  let st = 'unavailable';
+  try {
+    st = 'granted'; // the browser itself asks on the first round where it needs to
+  } catch (e) {}
+  if (!HAS || !touch) { T.state = 'off'; note('Tap to play on this device'); }
+  else if (/grant|allow/.test(st)) { T.state = 'on'; note('Tilt is on'); }
+};
+const onTilt = (e) => {
+  if (e.beta == null || e.gamma == null) return;
+  const r = Math.PI / 180;
+  T.u = Math.cos(e.beta * r) * Math.cos(e.gamma * r); // 1 = screen to the sky, -1 = screen to the floor
+  T.live = true;
+  const a = Math.abs(T.u);
+  if (G.phase === 'wait') { if (a > .42) G.still = 0; else { G.still = G.still || performance.now(); if (performance.now() - G.still > 500) countdown(3); } }
+  else if (G.phase === 'play' && a > .58) mark(T.u < 0);
+  else if (G.phase === 'flash' && a < .36 && performance.now() - G.flashAt > 700) next();
+};
+
+// ---- the round
+const G = { phase: 'off', timers: [] };
+const later = (f, ms) => { G.timers.push(setTimeout(f, ms)); };
+const face = (id) => { for (const f of ['ready', 'play', 'flash']) $(f).style.display = f === id ? '' : 'none'; };
+const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+const useTap = (yes) => { G.tap = yes; $('howTap').hidden = !yes; $('howTilt').hidden = yes; $('taps').hidden = !yes; $('tapYes').hidden = $('tapNo').hidden = !yes; };
+const start = () => {
+  const pool = PARKS.filter(parkOn).flatMap(picked);
+  if (!pool.length) { home(); return show('home'); }
+  let ask = null; // iOS only shows its prompt from inside the tap itself
+  if (T.state === 'on') { const E = [DeviceOrientationEvent, window.DeviceMotionEvent].find((x) => x?.requestPermission); try { ask = E ? E.requestPermission() : 'granted'; } catch (e) { ask = 'denied'; } }
+  wakeAudio();
+  G.timers.forEach(clearTimeout); G.timers = [];
+  G.phase = 'probe'; G.got = []; G.passed = []; G.card = null; G.still = 0;
+  keepAwake();
+  const fresh = pool.filter((r) => !S.seen.includes(r.key)), old = pool.filter((r) => S.seen.includes(r.key));
+  G.deck = [...shuffle(fresh), ...shuffle(old)];
+  if (fresh.length < 12) { const k = new Set(old.map((r) => r.key)); S.seen = S.seen.filter((x) => !k.has(x)); }
+  useTap(T.state !== 'on'); $('count').textContent = T.state === 'on' ? 3 : 5;
+  face('ready'); show('stage');
+  const run = G.run = {};
+  if (T.state !== 'on') return countdown(5);
+  Promise.resolve(ask).catch(() => 'denied').then((ok) => {
+    if (G.run !== run) return;
+    if (ok !== 'granted') { useTap(true); return countdown(5); }
+    if (!T.listening) { addEventListener('deviceorientation', onTilt); T.listening = true; }
+    T.live = false;
+    later(() => { if (T.live) { if (G.phase === 'probe') G.phase = 'wait'; } else { useTap(true); countdown(5); } }, 1000);
+  });
+};
+const countdown = (n) => {
+  G.phase = 'count'; $('count').textContent = n;
+  if (n > 0) { SND.tick(); later(() => (n > 1 ? countdown(n - 1) : go()), 1000); }
+};
+const go = () => { SND.go(); G.end = performance.now() + S.sec * 1000; G.last = -1; next(); requestAnimationFrame(clock); };
+const next = () => {
+  const r = G.deck.shift();
+  if (!r) return finish('That’s every ride!');
+  G.card = r; G.phase = 'play'; S.seen.push(r.key); save();
+  $('play').style.setProperty('--c', r.park.c);
+  $('pName').textContent = r.park.short;
+  $('name').firstElementChild.textContent = r.name;
+  face('play'); fit();
+};
+const fit = () => {
+  const box = $('name'), s = box.firstElementChild;
+  let px = Math.min(box.clientHeight * .62, box.clientWidth * .2);
+  do { s.style.fontSize = px + 'px'; px *= .95; } while (px > 16 && (s.scrollWidth > box.clientWidth || s.offsetWidth > box.clientWidth || s.offsetHeight > box.clientHeight));
+};
+const mark = (yes) => {
+  if (G.phase !== 'play') return;
+  const r = G.card;
+  (yes ? G.got : G.passed).push(r); G.card = null;
+  G.phase = 'flash'; G.flashAt = performance.now();
+  yes ? SND.yes() : SND.no();
+  try { navigator.vibrate?.(yes ? 80 : [40, 60, 40]); } catch (e) {}
+  splash(yes ? 'yes' : 'no', yes ? 'Got it!' : 'Pass', yes ? r.name : 'It was ' + r.name);
+  if (G.tap) later(() => { if (G.phase === 'flash') next(); }, 900);
+};
+const splash = (cls, h, p) => { $('flash').className = cls; $('flash').querySelector('h1').textContent = h; $('flash').querySelector('p').textContent = p; face('flash'); };
+const finish = (why) => {
+  if (G.phase === 'done' || G.phase === 'off') return;
+  G.timers.forEach(clearTimeout); G.timers = [];
+  G.phase = 'done'; SND.end();
+  splash('end', why, G.got.length === 1 ? '1 ride guessed' : G.got.length + ' rides guessed');
+  $('flash').querySelector('h1').style.fontSize = why.length > 11 ? 'min(8cqw,20cqh)' : '';
+  later(results, 1800);
+};
+const results = () => {
+  G.phase = 'off'; letSleep();
+  $('flash').querySelector('h1').style.fontSize = '';
+  $('score').textContent = G.got.length;
+  $('scoreWord').textContent = G.got.length === 1 ? 'ride guessed' : 'rides guessed';
+  const sec = (h, a) => a.length ? `<h2>${h}</h2>` + a.map((r) => `<div style="--c:${r.park.c}"><i></i><b>${esc(r.name)}</b><small>${esc(r.park.short)}</small></div>`).join('') : '';
+  $('lists').innerHTML = sec('Got it', G.got) + sec('Passed', G.passed) + sec('Time ran out on', G.card ? [G.card] : []);
+  show('over');
+};
+$('tapYes').onclick = () => mark(true);
+$('tapNo').onclick = () => mark(false);
+$('quit').onclick = () => finish('Round over');
+$('start').onclick = $('again').onclick = start;
+$('change').onclick = () => { home(); show('home'); };
+addEventListener('keydown', (e) => { if (G.phase === 'play' && e.key === 'ArrowRight') mark(true); if (G.phase === 'play' && e.key === 'ArrowLeft') mark(false); });
+
+// ---- the train is the timer
+const rail = $('rail'), LEN = rail.getTotalLength();
+$('train').innerHTML = '<g><circle cy="-17" r="5" fill="#fff"/><rect x="-12" y="-16" width="24" height="13" rx="4" fill="#FFC531"/></g>'.repeat(3);
+$('ridden').style.strokeDasharray = LEN;
+const drive = (f) => {
+  const at = 48 + f * (LEN - 66);
+  [...$('train').children].forEach((car, i) => {
+    const d = at - i * 28, a = rail.getPointAtLength(d - 3), b = rail.getPointAtLength(d + 3);
+    car.setAttribute('transform', `translate(${(a.x + b.x) / 2} ${(a.y + b.y) / 2}) rotate(${Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI})`);
+  });
+  $('ridden').style.strokeDashoffset = LEN - at;
+};
+const clock = () => {
+  if (!['play', 'flash'].includes(G.phase)) return;
+  const ms = G.end - performance.now(), s = Math.max(0, Math.ceil(ms / 1000));
+  if (s !== G.last) { G.last = s; $('left').textContent = s; if (s <= 5 && s > 0) SND.tick(); if (calm.matches) drive(1 - s / S.sec); }
+  if (!calm.matches) drive(Math.min(1, 1 - ms / 1000 / S.sec));
+  if (ms <= 0) return finish('Time’s up!');
+  requestAnimationFrame(clock);
+};
+addEventListener('resize', () => { if (G.phase === 'play') fit(); });
+document.fonts?.ready.then(() => { if (G.phase === 'play') fit(); });
+document.fonts?.load('40px Bungee').catch(() => {});
+
+home(); readTilt();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
