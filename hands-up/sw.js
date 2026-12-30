@@ -1,5 +1,5 @@
 // Keeps the game playable with no signal. Pages come from the network first, so updates show up.
-const CACHE = 'hands-up-2';
+const CACHE = 'hands-up-3';
 const FILES = ['./', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png',
   'fonts/bungee-400.woff2', 'fonts/barlow-500.woff2', 'fonts/barlow-600.woff2', 'fonts/barlow-700.woff2'];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())));
