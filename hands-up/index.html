@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Hands Up!</title>
-<meta name="description" content="A family guessing game about the roller coasters and rides at six theme parks, plus sea creatures.">
+<meta name="description" content="A family guessing game about the roller coasters and rides at six theme parks, plus sea creatures and sports.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#120826">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -316,7 +316,13 @@ const PARKS = [
     groups: [['fish', 'Sharks, rays and fish'], ['swim', 'Mammals, birds and reptiles'], ['shell', 'Other sea life']],
     fish: ['Great White Shark', 'Hammerhead Shark', 'Whale Shark', 'Manta Ray', 'Stingray', 'Clownfish', 'Blue Tang', 'Pufferfish', 'Swordfish', 'Anglerfish', 'Seahorse', 'Moray Eel', 'Barracuda', 'Lionfish', 'Flying Fish', 'Tuna'],
     swim: ['Blue Whale', 'Humpback Whale', 'Orca', 'Beluga Whale', 'Narwhal', 'Dolphin', 'Seal', 'Sea Lion', 'Walrus', 'Manatee', 'Sea Otter', 'Penguin', 'Sea Turtle'],
-    shell: ['Octopus', 'Giant Squid', 'Cuttlefish', 'Jellyfish', 'Crab', 'Hermit Crab', 'Horseshoe Crab', 'Lobster', 'Shrimp', 'Starfish', 'Sea Urchin', 'Sea Anemone', 'Sea Cucumber', 'Sand Dollar', 'Clam', 'Oyster', 'Coral'] }
+    shell: ['Octopus', 'Giant Squid', 'Cuttlefish', 'Jellyfish', 'Crab', 'Hermit Crab', 'Horseshoe Crab', 'Lobster', 'Shrimp', 'Starfish', 'Sea Urchin', 'Sea Anemone', 'Sea Cucumber', 'Sand Dollar', 'Clam', 'Oyster', 'Coral'] },
+  { id: 'sports', name: 'Sports', short: 'Sports', c: '#FFE14A', more: true, startOff: true,
+    one: 'item', many: 'items', tip: 'Uncheck anything you don’t want to play',
+    groups: [['games', 'Sports'], ['gear', 'Gear'], ['plays', 'Plays, people and events']],
+    games: ['Basketball', 'Football', 'Baseball', 'Soccer', 'Volleyball', 'Tennis', 'Golf', 'Hockey', 'Bowling', 'Swimming', 'Diving', 'Gymnastics', 'Wrestling', 'Boxing', 'Karate', 'Fencing', 'Archery', 'Rugby', 'Lacrosse', 'Cricket', 'Softball', 'Pickleball', 'Badminton', 'Ping Pong', 'Dodgeball', 'Skiing', 'Snowboarding', 'Ice Skating', 'Skateboarding', 'Surfing', 'Water Polo', 'Rowing', 'Cycling', 'Track and Field', 'Pole Vault', 'Bobsled', 'Curling', 'Car Racing', 'Horse Racing', 'Rock Climbing'],
+    gear: ['Baseball Bat', 'Catcher’s Mitt', 'Football Helmet', 'Shoulder Pads', 'Hockey Stick', 'Hockey Puck', 'Golf Club', 'Golf Tee', 'Tennis Racket', 'Bowling Ball', 'Bowling Pins', 'Boxing Gloves', 'Basketball Hoop', 'Soccer Goal', 'Goalpost', 'Volleyball Net', 'Shin Guards', 'Cleats', 'Jersey', 'Whistle', 'Stopwatch', 'Scoreboard', 'Trophy', 'Gold Medal', 'Water Bottle', 'Swim Goggles', 'Hurdles', 'Trampoline', 'Bow and Arrow', 'Javelin', 'Jump Rope', 'Dumbbell', 'Foam Finger'],
+    plays: ['Touchdown', 'Field Goal', 'Home Run', 'Slam Dunk', 'Free Throw', 'Hole in One', 'Strike', 'Penalty Kick', 'Hat Trick', 'Slap Shot', 'Knockout', 'Overtime', 'Relay Race', 'Photo Finish', 'Victory Lap', 'High Five', 'The Wave', 'Quarterback', 'Pitcher', 'Goalie', 'Referee', 'Umpire', 'Coach', 'Cheerleader', 'Mascot', 'National Anthem', 'Halftime Show', 'Tailgate Party', 'Super Bowl', 'World Series', 'World Cup', 'March Madness', 'Olympics'] }
 ];
 const RIDE_GROUPS = [['coasters', 'Roller coasters'], ['rides', 'Other rides'], ['kids', 'Kiddie rides']];
 const groupsOf = (p) => [...(p.groups || RIDE_GROUPS), ['mine', 'Added by you']];
@@ -420,7 +426,7 @@ $('sound').onclick = () => { S.sound = !S.sound; save(); home(); if (S.sound) { 
 
 // ---- edit a park
 let cur = null;
-const openPark = (id) => { cur = PARKS.find((p) => p.id === id); $('edit').style.setProperty('--c', cur.c); $('eName').textContent = cur.name; $('eTip').textContent = cur.tip || 'Uncheck anything your family didn’t ride'; $('newRide').placeholder = `Add a ${word(cur, 1)} we missed`; $('newRide').setAttribute('aria-label', `Add a ${word(cur, 1)}`); drawRides(); show('edit'); };
+const openPark = (id) => { cur = PARKS.find((p) => p.id === id); $('edit').style.setProperty('--c', cur.c); $('eName').textContent = cur.name; $('eTip').textContent = cur.tip || 'Uncheck anything your family didn’t ride'; const add = `Add ${/^[aeiou]/.test(word(cur, 1)) ? 'an' : 'a'} ${word(cur, 1)}`; $('newRide').placeholder = add + ' we missed'; $('newRide').setAttribute('aria-label', add); drawRides(); show('edit'); };
 const drawRides = () => {
   $('rides').innerHTML = groupsOf(cur).map(([g, label]) => {
     const r = ridesOf(cur, g);
