@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Hands Up!</title>
-<meta name="description" content="A family guessing game about the roller coasters and rides at six theme parks, plus sea creatures and sports.">
+<meta name="description" content="A family guessing game about the roller coasters and rides at six theme parks, plus sea creatures, sports and celebrities.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#120826">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -322,7 +322,14 @@ const PARKS = [
     groups: [['games', 'Sports'], ['gear', 'Gear'], ['plays', 'Plays, people and events']],
     games: ['Basketball', 'Football', 'Baseball', 'Soccer', 'Volleyball', 'Tennis', 'Golf', 'Hockey', 'Bowling', 'Swimming', 'Diving', 'Gymnastics', 'Wrestling', 'Boxing', 'Karate', 'Fencing', 'Archery', 'Rugby', 'Lacrosse', 'Cricket', 'Softball', 'Pickleball', 'Badminton', 'Ping Pong', 'Dodgeball', 'Skiing', 'Snowboarding', 'Ice Skating', 'Skateboarding', 'Surfing', 'Water Polo', 'Rowing', 'Cycling', 'Track and Field', 'Pole Vault', 'Bobsled', 'Curling', 'Car Racing', 'Horse Racing', 'Rock Climbing'],
     gear: ['Baseball Bat', 'Catcher’s Mitt', 'Football Helmet', 'Shoulder Pads', 'Hockey Stick', 'Hockey Puck', 'Golf Club', 'Golf Tee', 'Tennis Racket', 'Bowling Ball', 'Bowling Pins', 'Boxing Gloves', 'Basketball Hoop', 'Soccer Goal', 'Goalpost', 'Volleyball Net', 'Shin Guards', 'Cleats', 'Jersey', 'Whistle', 'Stopwatch', 'Scoreboard', 'Trophy', 'Gold Medal', 'Water Bottle', 'Swim Goggles', 'Hurdles', 'Trampoline', 'Bow and Arrow', 'Javelin', 'Jump Rope', 'Dumbbell', 'Foam Finger'],
-    plays: ['Touchdown', 'Field Goal', 'Home Run', 'Slam Dunk', 'Free Throw', 'Hole in One', 'Strike', 'Penalty Kick', 'Hat Trick', 'Slap Shot', 'Knockout', 'Overtime', 'Relay Race', 'Photo Finish', 'Victory Lap', 'High Five', 'The Wave', 'Quarterback', 'Pitcher', 'Goalie', 'Referee', 'Umpire', 'Coach', 'Cheerleader', 'Mascot', 'National Anthem', 'Halftime Show', 'Tailgate Party', 'Super Bowl', 'World Series', 'World Cup', 'March Madness', 'Olympics'] }
+    plays: ['Touchdown', 'Field Goal', 'Home Run', 'Slam Dunk', 'Free Throw', 'Hole in One', 'Strike', 'Penalty Kick', 'Hat Trick', 'Slap Shot', 'Knockout', 'Overtime', 'Relay Race', 'Photo Finish', 'Victory Lap', 'High Five', 'The Wave', 'Quarterback', 'Pitcher', 'Goalie', 'Referee', 'Umpire', 'Coach', 'Cheerleader', 'Mascot', 'National Anthem', 'Halftime Show', 'Tailgate Party', 'Super Bowl', 'World Series', 'World Cup', 'March Madness', 'Olympics'] },
+  { id: 'celeb', name: 'Celebrities', short: 'Celebrities', c: '#FFB3A1', more: true, startOff: true,
+    one: 'celebrity', many: 'celebrities', tip: 'Uncheck anyone your kids don’t know',
+    groups: [['music', 'Singers and bands'], ['screen', 'Movie and TV stars'], ['sport', 'Athletes'], ['tube', 'YouTubers and hosts']],
+    music: ['Taylor Swift', 'Ariana Grande', 'Sabrina Carpenter', 'Olivia Rodrigo', 'Billie Eilish', 'Bruno Mars', 'Ed Sheeran', 'Justin Bieber', 'Harry Styles', 'Selena Gomez', 'Miley Cyrus', 'Katy Perry', 'Lady Gaga', 'Beyoncé', 'Rihanna', 'Adele', 'Shakira', 'Dua Lipa', 'Benson Boone', 'Alex Warren', 'Post Malone', 'Shawn Mendes', '“Weird Al” Yankovic', 'BTS', 'BLACKPINK', 'KATSEYE', 'Jonas Brothers', 'Imagine Dragons'],
+    screen: ['Tom Holland', 'Zendaya', 'The Rock (Dwayne Johnson)', 'Jack Black', 'Kevin Hart', 'Adam Sandler', 'Chris Pratt', 'Chris Hemsworth', 'Robert Downey Jr.', 'Ryan Reynolds', 'Hugh Jackman', 'Scarlett Johansson', 'Jenna Ortega', 'Millie Bobby Brown', 'Tom Hanks', 'Jim Carrey', 'Will Ferrell', 'Steve Carell', 'John Cena', 'Emma Watson', 'Daniel Radcliffe', 'Cynthia Erivo', 'Anne Hathaway', 'Jason Momoa', 'Jackie Chan', 'Ryan Gosling', 'Tom Cruise'],
+    sport: ['LeBron James', 'Stephen Curry', 'Michael Jordan', 'Shaquille O’Neal', 'Caitlin Clark', 'Patrick Mahomes', 'Travis Kelce', 'Tom Brady', 'Lionel Messi', 'Cristiano Ronaldo', 'Shohei Ohtani', 'Simone Biles', 'Alysa Liu', 'Chloe Kim', 'Shaun White', 'Michael Phelps', 'Usain Bolt', 'Serena Williams', 'Coco Gauff', 'Lewis Hamilton', 'Tony Hawk'],
+    tube: ['MrBeast', 'Dude Perfect', 'Mark Rober', 'Ms. Rachel', 'Blippi', 'Markiplier', 'DanTDM', 'Unspeakable', 'Jesser', 'Charli D’Amelio', 'Lexi Rivera', 'Robert Irwin', 'Bindi Irwin', 'Bill Nye', 'Gordon Ramsay', 'Guy Fieri', 'Jimmy Fallon', 'Steve Harvey', 'Ryan Seacrest'] }
 ];
 const RIDE_GROUPS = [['coasters', 'Roller coasters'], ['rides', 'Other rides'], ['kids', 'Kiddie rides']];
 const groupsOf = (p) => [...(p.groups || RIDE_GROUPS), ['mine', 'Added by you']];
