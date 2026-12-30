@@ -509,8 +509,11 @@ const onTilt = (e) => {
   T.live = true;
   const a = Math.abs(T.u);
   if (G.phase === 'wait') { if (a > .42) G.still = 0; else { G.still = G.still || performance.now(); if (performance.now() - G.still > 500) countdown(3); } }
-  else if (G.phase === 'play' && a > .58) mark(T.u < 0);
-  else if (G.phase === 'flash' && a < .36 && performance.now() - G.flashAt > 700) next();
+  else if (G.phase === 'play') {
+    // one tilt is one answer: the phone has to come back upright before the next tilt counts
+    if (!G.armed) { if (a < .36 && performance.now() - G.markAt > 300) G.armed = true; }
+    else if (a > .58) mark(T.u < 0);
+  }
 };
 
 // ---- the round
@@ -549,7 +552,7 @@ const countdown = (n) => {
   G.phase = 'count'; $('count').textContent = n;
   if (n > 0) { SND.tick(); later(() => (n > 1 ? countdown(n - 1) : go()), 1000); }
 };
-const go = () => { SND.go(); G.end = performance.now() + S.sec * 1000; G.last = -1; next(); requestAnimationFrame(clock); };
+const go = () => { SND.go(); G.end = performance.now() + S.sec * 1000; G.last = -1; G.armed = false; G.markAt = 0; next(); requestAnimationFrame(clock); };
 const next = () => {
   const r = G.deck.shift();
   if (!r) return finish('That’s every one!');
@@ -568,15 +571,14 @@ const fit = () => {
   do { s.style.fontSize = px + 'px'; px *= .95; } while (px > 16 && (s.scrollWidth > box.clientWidth || s.offsetWidth > box.clientWidth || s.offsetHeight > box.clientHeight));
 };
 const mark = (yes) => {
-  if (G.phase !== 'play') return;
+  if (G.phase !== 'play' || performance.now() - G.markAt < 350) return; // ignores an accidental double tap
   const r = G.card;
   (yes ? G.got : G.passed).push(r); G.card = null;
   paintScore();
-  G.phase = 'flash'; G.flashAt = performance.now();
+  G.armed = false; G.markAt = performance.now();
   yes ? SND.yes() : SND.no();
   haptic(yes ? 'yes' : 'no');
-  splash(yes ? 'yes' : 'no', yes ? 'Got it!' : 'Pass', yes ? r.name : 'It was ' + r.name);
-  if (G.tap) later(() => { if (G.phase === 'flash') next(); }, 900);
+  next(); // straight to the next card; the sound and buzz tell the guesser it counted
 };
 const splash = (cls, h, p) => {
   const flash = $('flash');
@@ -628,7 +630,7 @@ const drive = (f) => {
   $('ridden').style.strokeDashoffset = LEN - at;
 };
 const clock = () => {
-  if (!['play', 'flash'].includes(G.phase)) return;
+  if (G.phase !== 'play') return;
   const ms = G.end - performance.now(), s = Math.max(0, Math.ceil(ms / 1000));
   if (s !== G.last) { G.last = s; $('left').textContent = s; if (s <= 5 && s > 0) SND.tick(); if (calm.matches) drive(1 - s / S.sec); }
   $('left').style.setProperty('--t', Math.max(0, Math.min(1, ms / 1000 / S.sec)));
