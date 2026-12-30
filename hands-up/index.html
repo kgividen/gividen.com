@@ -5,7 +5,7 @@
 <title>Hands Up!</title>
 <meta name="description" content="A family guessing game about the roller coasters and rides at six theme parks.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#CBE6F4">
+<meta name="theme-color" content="#3DB7F0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Hands Up!">
@@ -18,55 +18,117 @@
 @font-face{font-family:Barlow;font-weight:500;font-display:swap;src:url(fonts/barlow-500.woff2)}
 @font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(fonts/barlow-600.woff2)}
 @font-face{font-family:Barlow;font-weight:700;font-display:swap;src:url(fonts/barlow-700.woff2)}
-:root{color-scheme:light;--ink:#18244F;--sky:#CBE6F4;--sun:#FFC531;--red:#C8281F;--line:#D5DDEA;--sign:Bungee,"Arial Black",sans-serif}
+:root{color-scheme:light;--ink:#152056;--sky:#3DB7F0;--sky2:#9BE4FF;--sun:#FFC531;--sun2:#FFE27A;--coral:#FF4D5A;--mint:#1ED6A0;--paper:#FFFDF8;--line:#D5E6F4;--sign:Bungee,"Arial Black",sans-serif;--shadow:0 10px 24px rgba(21,32,86,.16)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--sky);color:var(--ink);font:500 17px/1.3 Barlow,"Arial Narrow",sans-serif;-webkit-text-size-adjust:100%;overflow-x:clip}
+html,body{min-height:100%}
+body{margin:0;color:var(--ink);font:500 17px/1.3 Barlow,"Arial Narrow",sans-serif;-webkit-text-size-adjust:100%;overflow-x:clip;background:
+  radial-gradient(1200px 520px at 12% -10%,#FFE27A 0%,transparent 55%),
+  radial-gradient(900px 480px at 110% 8%,#FF7AB8 0%,transparent 46%),
+  radial-gradient(800px 500px at 80% 110%,#1ED6A0 0%,transparent 50%),
+  linear-gradient(180deg,#2AA8EA 0%,#6ED0FA 42%,#B8F0FF 100%)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.28) 1.2px,transparent 1.3px);background-size:22px 22px;opacity:.35;z-index:0}
 h1,h2,p{margin:0}
 h1,.sign{font-family:var(--sign);font-weight:400;line-height:1.05}
 button,input{font:inherit;color:inherit}
 button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-:focus-visible{outline:3px solid var(--sun);outline-offset:-3px;box-shadow:inset 0 0 0 5px var(--ink)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;box-shadow:0 0 0 5px var(--ink)}
 [hidden]{display:none!important}
-.app{max-width:480px;min-height:100dvh;margin:0 auto;background:#fff;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom)}
-.big{width:100%;height:60px;border-radius:12px;background:var(--sun);font:400 22px var(--sign);flex:none}
-.box{flex:none;width:28px;height:28px;border-radius:6px;border:2px solid currentColor;display:grid;place-items:center}
-.box svg{width:20px;height:20px;visibility:hidden}
+.app{position:relative;z-index:1;max-width:480px;height:100dvh;max-height:100dvh;margin:0 auto;background:var(--paper);display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 0 0 1px rgba(21,32,86,.06),0 24px 60px rgba(21,32,86,.22);overflow:auto}
+@media (min-width:720px){
+  body{padding:10px 0}
+  .app{height:calc(100dvh - 20px);max-height:calc(100dvh - 20px);border-radius:28px}
+}
+.big{width:100%;height:56px;border-radius:18px;background:linear-gradient(180deg,var(--sun2),var(--sun));font:400 22px var(--sign);flex:none;color:var(--ink);box-shadow:0 6px 0 #D49212,0 12px 20px rgba(21,32,86,.18);transition:transform .12s ease,box-shadow .12s ease,filter .12s ease}
+.big:hover{filter:brightness(1.04)}
+.big:active{transform:translateY(3px);box-shadow:0 3px 0 #D49212,0 6px 12px rgba(21,32,86,.16)}
+.big:disabled{filter:grayscale(.25) brightness(.95);box-shadow:0 4px 0 #B9A36A}
+.box{flex:none;width:30px;height:30px;border-radius:50%;border:2.5px solid currentColor;display:grid;place-items:center;background:#fff}
+.box svg{width:18px;height:18px;visibility:hidden}
 [aria-pressed=true] .box svg{visibility:visible}
+.skydecor{display:none}
+@media (min-width:900px){
+  .skydecor{display:block;position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .skydecor .sun{position:absolute;top:36px;left:7%;width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FFF6C2,#FFC531 62%,#FF9A1F);box-shadow:0 0 0 14px rgba(255,197,49,.28),0 0 60px #FFC531}
+  .skydecor .cloud{position:absolute;background:#fff;border-radius:40px;opacity:.88;filter:drop-shadow(0 8px 0 rgba(21,32,86,.06))}
+  .skydecor .cloud:before,.skydecor .cloud:after{content:"";position:absolute;background:#fff;border-radius:50%}
+  .skydecor .c1{width:150px;height:42px;top:78px;right:9%}
+  .skydecor .c1:before{width:62px;height:62px;left:22px;top:-28px}
+  .skydecor .c1:after{width:48px;height:48px;right:24px;top:-20px}
+  .skydecor .c2{width:120px;height:34px;bottom:18%;left:6%}
+  .skydecor .c2:before{width:50px;height:50px;left:18px;top:-22px}
+  .skydecor .c2:after{width:38px;height:38px;right:18px;top:-16px}
+  .skydecor svg{position:absolute;right:3%;bottom:8%;width:min(28vw,340px);opacity:.92}
+}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@keyframes pop{0%{transform:scale(.72);opacity:0}70%{transform:scale(1.08);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes bounceIn{0%{transform:translateY(18px) scale(.9);opacity:0}100%{transform:none;opacity:1}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes drift{0%{transform:translateX(0)}100%{transform:translateX(-18px)}}
+@keyframes confetti{0%{transform:translate3d(0,-12vh,0) rotate(0);opacity:1}100%{transform:translate3d(var(--dx),110vh,0) rotate(720deg);opacity:.15}}
+@keyframes flashPop{0%{transform:scale(.86);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes sunburst{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
+<div class="skydecor" aria-hidden="true">
+  <div class="sun"></div>
+  <div class="cloud c1"></div>
+  <div class="cloud c2"></div>
+  <svg viewBox="0 0 340 180">
+    <path d="M8 128C48 128 62 78 108 78S154 128 196 128S244 58 292 58S328 118 338 122" fill="none" stroke="#FF4D5A" stroke-width="10" stroke-linecap="round"/>
+    <path d="M8 128C48 128 62 78 108 78S154 128 196 128S244 58 292 58S328 118 338 122" fill="none" stroke="#fff" stroke-width="3"/>
+    <g fill="#fff" opacity=".85"><rect x="40" y="128" width="6" height="46" rx="2"/><rect x="78" y="96" width="6" height="78" rx="2"/><rect x="118" y="78" width="6" height="96" rx="2"/><rect x="168" y="118" width="6" height="56" rx="2"/><rect x="214" y="86" width="6" height="88" rx="2"/><rect x="268" y="62" width="6" height="112" rx="2"/></g>
+    <g transform="translate(292 50)"><rect x="-28" y="-8" width="18" height="12" rx="3" fill="#FFC531"/><rect x="-8" y="-10" width="18" height="12" rx="3" fill="#FFC531"/><rect x="12" y="-8" width="18" height="12" rx="3" fill="#FFC531"/><circle cx="-19" cy="-14" r="4" fill="#152056"/><circle cx="1" cy="-16" r="4" fill="#152056"/><circle cx="21" cy="-14" r="4" fill="#152056"/></g>
+  </svg>
+</div>
 
 <style>
-#home header{position:relative;background:var(--sky);height:calc(240px + env(safe-area-inset-top));padding:calc(22px + env(safe-area-inset-top)) 20px 0;overflow:hidden;flex:none}
-#home header svg{position:absolute;left:0;bottom:0;width:100%;height:auto}
-#home header h1{font-size:46px;position:relative}
-#home header p{font-size:18px;font-weight:600;margin-top:4px;position:relative}
-.lead{padding:12px 20px 10px}
+#home header{position:relative;background:linear-gradient(180deg,#49C2F6 0%,#8BE0FF 58%,#FFF1B0 100%);height:calc(228px + env(safe-area-inset-top));padding:calc(14px + env(safe-area-inset-top)) 20px 0;overflow:hidden;flex:none}
+#home header .sunbit{position:absolute;right:18px;top:calc(16px + env(safe-area-inset-top));width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FFF6C2,#FFC531 70%);box-shadow:0 0 0 8px rgba(255,197,49,.28);animation:pulse 3.4s ease-in-out infinite}
+#home header svg.scene{position:absolute;left:0;bottom:0;width:100%;height:auto}
+@media (min-width:720px){
+  #home header{height:calc(200px + env(safe-area-inset-top))}
+  #home header svg.scene{height:124px}
+}
+#home header h1{font-size:44px;position:relative;z-index:2;text-shadow:0 3px 0 rgba(255,255,255,.45)}
+#home header p{font-size:17px;font-weight:600;margin-top:4px;position:relative;z-index:2;max-width:72%;text-shadow:0 1px 0 rgba(255,255,255,.8),0 0 10px rgba(255,255,255,.7)}
+.lead{padding:8px 20px 4px}
 .lead h2{font-size:19px}
-.park{display:flex;color:#fff;background:var(--c);transition:background .15s}
-.park .go{flex:1;text-align:left;padding:10px 0 10px 20px;min-height:62px}
+.lead p{color:#3B4A78;font-weight:600}
+#parks{display:grid;gap:4px;padding:0 12px}
+.park{display:flex;color:#fff;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 82%,#fff),var(--c));border-radius:16px;overflow:hidden;box-shadow:0 5px 0 color-mix(in srgb,var(--c) 62%,#152056),var(--shadow);transition:transform .12s ease,filter .12s ease}
+.park:hover{filter:brightness(1.04)}
+.park .go{flex:1;text-align:left;padding:6px 0 6px 16px;min-height:44px}
 .park b{display:block;font-size:19px;line-height:1.2}
-.park .go span{display:block;font-size:15px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.park .tog{width:68px;display:grid;place-items:center}
+.park .go span{display:block;font-size:15px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.95}
+.park .tog{width:64px;display:grid;place-items:center}
 .park .box{background:#fff;border-color:#fff;color:var(--ink)}
-.park.off{background:#E9EDF4;color:var(--ink)}
-.park.off .box{border-color:var(--ink)}
-.opts{padding:14px 20px;display:grid;gap:12px;margin-top:auto}
+.park.off{background:#E7EEF6;color:var(--ink);box-shadow:0 4px 0 #C5D3E4}
+.park.off .box{border-color:var(--ink);background:#fff}
+.opts{padding:8px 20px 6px;display:grid;gap:6px;margin-top:auto}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .row b{font-size:18px}
-.seg{display:flex;gap:6px}
-.seg button,.pill{height:44px;padding:0 13px;border:2px solid var(--ink);border-radius:8px;font-weight:700;background:#fff}
-.seg [aria-pressed=true],.pill[aria-pressed=true]{background:var(--ink);color:#fff}
-#tiltNote{font-size:16px}
+.seg{display:flex;gap:6px;background:#EAF4FC;padding:4px;border-radius:14px}
+.seg button,.pill{height:42px;padding:0 13px;border:0;border-radius:11px;font-weight:700;background:transparent}
+.seg [aria-pressed=true],.pill[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:0 3px 0 #0C1438}
+.pill{background:#fff;border:2px solid var(--ink);box-shadow:0 3px 0 rgba(21,32,86,.18)}
+.pill[aria-pressed=true]{border-color:var(--ink)}
+#tiltNote{font-size:16px;font-weight:600;color:#3B4A78}
+#home{padding-bottom:0}
+#home .bar{border:0;background:linear-gradient(180deg,rgba(255,253,248,0),var(--paper) 28%);padding:6px 20px 10px;position:sticky;bottom:0}
 </style>
 <main id="home" class="app">
 <header>
-<svg aria-hidden="true" viewBox="0 84 390 140">
-<defs><clipPath id="under"><path d="M-10 206C40 206 60 146 112 146S170 206 210 206S262 126 312 126S372 196 402 200V230H-10Z"/></clipPath></defs>
+<div class="sunbit" aria-hidden="true"></div>
+<svg class="scene" aria-hidden="true" viewBox="0 84 390 140" preserveAspectRatio="xMidYMax meet">
+<defs>
+<clipPath id="under"><path d="M-10 206C40 206 60 146 112 146S170 206 210 206S262 126 312 126S372 196 402 200V230H-10Z"/></clipPath>
+<linearGradient id="railg" x1="0" x2="1"><stop stop-color="#FF4D5A"/><stop offset="1" stop-color="#FF8A3D"/></linearGradient>
+</defs>
+<g fill="#fff" opacity=".9"><ellipse cx="58" cy="112" rx="28" ry="12"/><ellipse cx="78" cy="108" rx="18" ry="10"/><ellipse cx="250" cy="104" rx="24" ry="10"/></g>
 <g clip-path="url(#under)" stroke="#fff" stroke-width="4"><path d="M22 100V230M52 100V230M82 100V230M112 100V230M142 100V230M172 100V230M242 100V230M272 100V230M312 100V230M342 100V230M372 100V230"/><path d="M52 230L82 150M112 146L142 230M242 230L272 140M312 126L342 230" stroke-width="2.5"/></g>
-<g fill="none" stroke="#C8281F"><path d="M-10 206C40 206 60 146 112 146S170 206 210 206S262 126 312 126S372 196 402 200" stroke-width="11" stroke-dasharray="3 8"/><path d="M-10 206C40 206 60 146 112 146S170 206 210 206S262 126 312 126S372 196 402 200" stroke-width="4"/></g>
-<g transform="translate(312 119)"><path d="M-36 -8L-39 -27M-20 -10L-18 -29M-8 -12L-10 -31M8 -12L10 -31M20 -10L18 -29M36 -8L39 -27" stroke="#18244F" stroke-width="3" stroke-linecap="round"/><g fill="#18244F"><circle cx="-28" cy="-16" r="5.5"/><circle cy="-19" r="5.5"/><circle cx="28" cy="-16" r="5.5"/></g><g fill="#FFC531"><rect x="-40" y="-10" width="24" height="14" rx="4" transform="rotate(-9 -28 -3)"/><rect x="-12" y="-13" width="24" height="14" rx="4"/><rect x="16" y="-10" width="24" height="14" rx="4" transform="rotate(9 28 -3)"/></g></g>
+<g fill="none" stroke="url(#railg)"><path d="M-10 206C40 206 60 146 112 146S170 206 210 206S262 126 312 126S372 196 402 200" stroke-width="12" stroke-dasharray="3 8"/><path d="M-10 206C40 206 60 146 112 146S170 206 210 206S262 126 312 126S372 196 402 200" stroke-width="4"/></g>
+<g transform="translate(312 119)"><path d="M-36 -8L-39 -27M-20 -10L-18 -29M-8 -12L-10 -31M8 -12L10 -31M20 -10L18 -29M36 -8L39 -27" stroke="#152056" stroke-width="3.2" stroke-linecap="round"/><g fill="#152056"><circle cx="-28" cy="-16" r="5.5"/><circle cy="-19" r="5.5"/><circle cx="28" cy="-16" r="5.5"/></g><g fill="#FFC531" stroke="#152056" stroke-width="1.4"><rect x="-40" y="-10" width="24" height="14" rx="4" transform="rotate(-9 -28 -3)"/><rect x="-12" y="-13" width="24" height="14" rx="4"/><rect x="16" y="-10" width="24" height="14" rx="4" transform="rotate(9 28 -3)"/></g></g>
 </svg>
 <h1>Hands Up!</h1>
 <p>Guess the ride from our 2026 parks</p>
@@ -81,20 +143,21 @@ button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulati
 </main>
 
 <style>
-#edit header{background:var(--c);color:#fff;padding:calc(8px + env(safe-area-inset-top)) 20px 16px}
-#edit header button{height:44px;font-weight:600;font-size:18px;text-decoration:underline;text-underline-offset:3px}
-#edit h1{font-size:32px}
+#edit header{background:linear-gradient(180deg,color-mix(in srgb,var(--c) 78%,#fff),var(--c));color:#fff;padding:calc(10px + env(safe-area-inset-top)) 20px 18px;box-shadow:0 8px 0 color-mix(in srgb,var(--c) 70%,#152056)}
+#edit header button{height:44px;font-weight:700;font-size:18px;text-decoration:none;background:rgba(255,255,255,.18);border-radius:12px;padding:0 12px}
+#edit h1{font-size:32px;margin-top:8px;text-shadow:0 2px 0 rgba(21,32,86,.18)}
 #edit header p{font-weight:600;margin-top:4px}
-.grp{display:flex;justify-content:space-between;align-items:center;padding:14px 20px 0}
+.grp{display:flex;justify-content:space-between;align-items:center;padding:16px 20px 4px}
 .grp h2{font-size:18px}
-.grp button{height:44px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
-.ride{width:100%;min-height:50px;padding:6px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;font-size:19px;font-weight:600;border-bottom:1px solid var(--line);color:#5B6480}
-.ride[aria-pressed=true]{color:var(--ink)}
+.grp button{height:40px;font-weight:700;padding:0 12px;border-radius:999px;background:#EAF4FC}
+.ride{width:calc(100% - 24px);margin:6px 12px;min-height:52px;padding:8px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;font-size:19px;font-weight:600;border-radius:14px;background:#fff;color:#5B6480;box-shadow:0 2px 0 #D5E6F4}
+.ride[aria-pressed=true]{color:var(--ink);box-shadow:0 3px 0 #C5D7EA;background:linear-gradient(180deg,#fff,color-mix(in srgb,var(--c) 10%,#fff))}
 .ride[aria-pressed=true] .box{background:var(--c);border-color:var(--c);color:#fff}
-.bar{position:sticky;bottom:0;background:#fff;border-top:2px solid var(--ink);padding:12px 20px calc(14px + env(safe-area-inset-bottom));display:grid;gap:10px;margin-top:auto}
+.bar{position:sticky;bottom:0;background:linear-gradient(180deg,rgba(255,253,248,.2),var(--paper) 30%);border-top:0;padding:12px 20px calc(14px + env(safe-area-inset-bottom));display:grid;gap:10px;margin-top:auto}
 .bar form{display:flex;gap:8px}
-.bar input{flex:1;height:48px;border:2px solid var(--ink);border-radius:8px;padding:0 12px;font-size:18px;background:#fff}
-.bar form button{background:var(--ink);color:#fff;font-weight:700;border-radius:8px;padding:0 20px}
+.bar input{flex:1;height:48px;border:2px solid var(--ink);border-radius:14px;padding:0 12px;font-size:18px;background:#fff;box-shadow:inset 0 2px 0 #EAF4FC}
+.bar form button{background:var(--ink);color:#fff;font-weight:700;border-radius:14px;padding:0 20px;box-shadow:0 4px 0 #0C1438}
+.bar form button:active{transform:translateY(2px);box-shadow:0 2px 0 #0C1438}
 </style>
 <main id="edit" class="app" hidden>
 <header><button id="back">All parks</button><h1 id="eName"></h1><p>Uncheck anything your family didn’t ride</p></header>
@@ -103,61 +166,84 @@ button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulati
 </main>
 
 <style>
-#stage{position:fixed;left:0;top:0;width:100vw;height:100dvh;container-type:size;overflow:hidden;user-select:none;-webkit-user-select:none;background:var(--sky)}
+#stage{position:fixed;inset:0;width:100vw;height:100dvh;container-type:size;overflow:hidden;user-select:none;-webkit-user-select:none;background:var(--sky);z-index:5}
 @media (orientation:portrait) and (max-width:600px){#stage{width:100dvh;height:100vw;transform-origin:0 0;transform:translateX(100vw) rotate(90deg)}}
 #stage>div{position:absolute;inset:0}
-#ready{display:flex;background:var(--sky)}
+#ready{display:flex;background:
+  radial-gradient(80cqw 70cqh at 12% 20%,#FFE27A 0%,transparent 42%),
+  linear-gradient(135deg,#49C2F6,#9BE4FF 55%,#FFF1B0)}
 #ready section{flex:1;padding:0 3cqw 0 6cqw;display:flex;flex-direction:column;justify-content:center;gap:7cqh}
-#ready h1{font-size:min(5.2cqw,12cqh)}
+#ready h1{font-size:min(5.2cqw,12cqh);text-shadow:0 3px 0 rgba(255,255,255,.4)}
 #ready .how{display:flex;gap:4cqw}
-#ready .how div{display:flex;align-items:center;gap:1.4cqw;font-size:min(2.7cqw,6.4cqh);font-weight:600;line-height:1.2}
+#ready .how div{display:flex;align-items:center;gap:1.4cqw;font-size:min(2.7cqw,6.4cqh);font-weight:600;line-height:1.2;background:rgba(255,255,255,.55);border-radius:18px;padding:1.4cqh 1.6cqw;box-shadow:0 6px 0 rgba(21,32,86,.08)}
 #ready .how svg{height:21cqh;width:auto;flex:none}
-#ready aside{width:32cqw;background:var(--sun);display:grid;place-items:center;font-size:62cqh;line-height:1}
-#play{background:var(--c);color:#fff;display:flex;flex-direction:column}
+#ready aside{width:32cqw;background:linear-gradient(180deg,#FFE27A,#FFC531);display:grid;place-items:center;font-size:62cqh;line-height:1;box-shadow:inset 10px 0 0 rgba(255,255,255,.28)}
+#ready aside{animation:pulse 1s ease-in-out infinite}
+#play{background:
+  radial-gradient(70cqw 50cqh at 50% 38%,rgba(255,255,255,.16),transparent 60%),
+  linear-gradient(180deg,color-mix(in srgb,var(--c) 78%,#fff),var(--c) 42%,color-mix(in srgb,var(--c) 78%,#152056));
+  color:#fff;display:flex;flex-direction:column}
 #play .half{position:absolute;top:0;bottom:0;width:50%}
-#play .top{position:relative;display:flex;justify-content:space-between;align-items:center;padding:3cqh 5cqw 0;font-size:max(18px,6cqh);font-weight:700;pointer-events:none}
+#play .half:active{background:rgba(255,255,255,.08)}
+#play .top{position:relative;display:flex;justify-content:space-between;align-items:center;padding:3cqh 5cqw 0;font-size:max(18px,6cqh);font-weight:700;pointer-events:none;gap:2cqw}
 #play .top>*{flex:1}
-#play .top button{pointer-events:auto;flex:none;height:44px;padding:0 16px;font-size:17px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
-#left{font-size:max(26px,10cqh);text-align:right;color:var(--sun);font-variant-numeric:tabular-nums}
+#play .top button{pointer-events:auto;flex:none;height:44px;padding:0 16px;font-size:17px;font-weight:700;text-decoration:none;background:rgba(255,255,255,.16);border-radius:999px}
+#scoreChip{flex:none!important;background:rgba(21,32,86,.28);border-radius:999px;padding:6px 12px;font-size:max(15px,4.6cqh);text-align:center;white-space:nowrap}
+#left{flex:none!important;font-size:max(26px,9cqh);text-align:center;color:var(--ink);font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#FFE27A,#FFC531);border-radius:16px;padding:4px 12px;box-shadow:0 4px 0 #D49212;min-width:2.2em;line-height:1}
 #name{flex:1;margin:0 4cqw;display:grid;place-items:center;text-align:center;pointer-events:none;position:relative;overflow:hidden}
-#name span{line-height:1;text-wrap:balance;max-width:100%}
-#taps{position:relative;display:flex;justify-content:space-between;padding:0 5cqw;font-size:max(17px,5.6cqh);font-weight:700;pointer-events:none}
+#name span{line-height:1;text-wrap:balance;max-width:100%;text-shadow:0 6px 0 rgba(21,32,86,.18),0 0 24px rgba(255,255,255,.18);animation:bounceIn .28s ease}
+#taps{position:relative;display:flex;justify-content:space-between;padding:0 5cqw 1cqh;font-size:max(17px,5.6cqh);font-weight:700;pointer-events:none;gap:3cqw}
+#taps span{background:rgba(21,32,86,.22);border-radius:999px;padding:.6cqh 1.6cqw}
 #track{overflow:visible;display:block;width:100%;height:27cqh;flex:none;pointer-events:none;position:relative}
-#flash{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2cqh;text-align:center;padding:0 4cqw}
-#flash svg{height:24cqh;width:auto}
-#flash h1{font-size:min(15cqw,34cqh)}
-#flash p{font-size:min(4cqw,8cqh);font-weight:700}
-#flash.yes{background:var(--sun)}
-#flash.no,#flash.end{background:var(--ink);color:#fff}
-#flash:not(.yes) svg{display:none}
+#flash{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2cqh;text-align:center;padding:0 4cqw;overflow:hidden}
+#flash svg{height:24cqh;width:auto;animation:flashPop .22s ease forwards;position:relative;z-index:1}
+#flash h1{font-size:min(15cqw,34cqh);animation:pop .22s ease forwards;position:relative;z-index:1;opacity:1}
+#flash p{font-size:min(4cqw,8cqh);font-weight:700;position:relative;z-index:1;opacity:1}
+#flash.yes{background:radial-gradient(circle at 50% 30%,#FFF1B0,#FFC531 58%,#FF9A1F);color:#152056}
+#flash.yes h1,#flash.yes p{color:#152056}
+#flash.no{background:radial-gradient(circle at 50% 30%,#FF8A6A,#FF4D5A 62%,#C8281F);color:#fff}
+#flash.end{background:radial-gradient(circle at 50% 20%,#5B4BFF,#152056 62%,#0C1438);color:#fff}
+#flash.yes:before,#flash.end:before{content:"";position:absolute;left:50%;top:50%;width:140cqw;height:140cqw;margin:-70cqw 0 0 -70cqw;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.16) 0 12deg,transparent 12deg 24deg);animation:sunburst 18s linear infinite;pointer-events:none;z-index:0}
+#flash:not(.yes) .trainart{display:none}
+#flash.no .passart,#flash.end .endart{display:block}
+#flash .passart,#flash .endart{display:none;height:22cqh;width:auto}
+#flash .bits{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
+#flash .bits i{position:absolute;top:-8%;width:12px;height:18px;border-radius:3px;animation:confetti 1.1s linear forwards}
 </style>
 <main id="stage" hidden>
 <div id="ready"><section><h1>Phone on your forehead</h1>
-<div class="how" id="howTilt"><div><svg aria-hidden="true" viewBox="0 0 84 76"><circle cx="26" cy="46" r="19" fill="#18244F"/><path d="M42 46L51 53L41 57Z" fill="#18244F"/><rect x="43" y="12" width="9" height="34" rx="3.5" fill="#FFC531" stroke="#18244F" stroke-width="3" transform="rotate(12 47 44)"/><path d="M62 8C73 13 78 24 76 38M67 31L76 40L82 28" fill="none" stroke="#C8281F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tilt forward<br>if you got it</span></div><div><svg aria-hidden="true" viewBox="0 0 60 76"><circle cx="26" cy="46" r="19" fill="#18244F"/><path d="M42 46L51 53L41 57Z" fill="#18244F"/><rect x="43" y="12" width="9" height="34" rx="3.5" fill="#FFC531" stroke="#18244F" stroke-width="3" transform="rotate(-12 47 44)"/><path d="M38 6C26 2 14 6 6 16M5 4L5 17L18 16" fill="none" stroke="#C8281F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tilt backward<br>if you didn’t</span></div></div>
+<div class="how" id="howTilt"><div><svg aria-hidden="true" viewBox="0 0 84 76"><circle cx="26" cy="46" r="19" fill="#152056"/><path d="M42 46L51 53L41 57Z" fill="#152056"/><rect x="43" y="12" width="9" height="34" rx="3.5" fill="#FFC531" stroke="#152056" stroke-width="3" transform="rotate(12 47 44)"/><path d="M62 8C73 13 78 24 76 38M67 31L76 40L82 28" fill="none" stroke="#C8281F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tilt forward<br>if you got it</span></div><div><svg aria-hidden="true" viewBox="0 0 60 76"><circle cx="26" cy="46" r="19" fill="#152056"/><path d="M42 46L51 53L41 57Z" fill="#152056"/><rect x="43" y="12" width="9" height="34" rx="3.5" fill="#FFC531" stroke="#152056" stroke-width="3" transform="rotate(-12 47 44)"/><path d="M38 6C26 2 14 6 6 16M5 4L5 17L18 16" fill="none" stroke="#C8281F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tilt backward<br>if you didn’t</span></div></div>
 <div class="how" id="howTap"><div><span>Hint givers tap the screen:<br>right side for got it, left side to pass</span></div></div>
 </section><aside class="sign" id="count" aria-live="assertive">3</aside></div>
 <div id="play"><button class="half" id="tapNo" style="left:0" aria-label="Pass"></button><button class="half" id="tapYes" style="right:0" aria-label="Got it"></button>
-<div class="top"><span id="pName"></span><button id="quit">End round</button><span class="sign" id="left"></span></div>
+<div class="top"><span id="pName"></span><span id="scoreChip">Got it 0</span><button id="quit">End round</button><span class="sign" id="left"></span></div>
 <div id="name"><span class="sign"></span></div>
 <div id="taps" aria-hidden="true"><span>Tap here to pass</span><span>Tap here for got it</span></div>
-<svg id="track" aria-hidden="true" viewBox="0 280 844 110" preserveAspectRatio="xMidYMax slice"><defs><clipPath id="under2"><path d="M-10 376C60 376 90 336 130 336S190 376 230 376S290 316 338 316S400 378 450 378S520 330 566 330S640 378 690 378S780 344 860 344V400H-10Z"/></clipPath></defs><path clip-path="url(#under2)" stroke="#fff" stroke-opacity=".45" stroke-width="3" d="M70 280V400M100 280V400M130 280V400M160 280V400M278 280V400M308 280V400M338 280V400M368 280V400M398 280V400M506 280V400M536 280V400M566 280V400M596 280V400M626 280V400M750 280V400M780 280V400M810 280V400M840 280V400"/><path id="rail" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="5" d="M-10 376C60 376 90 336 130 336S190 376 230 376S290 316 338 316S400 378 450 378S520 330 566 330S640 378 690 378S780 344 860 344"/><path id="ridden" fill="none" stroke="#FFC531" stroke-width="7" d="M-10 376C60 376 90 336 130 336S190 376 230 376S290 316 338 316S400 378 450 378S520 330 566 330S640 378 690 378S780 344 860 344"/><g id="train"></g></svg>
+<svg id="track" aria-hidden="true" viewBox="0 280 844 110" preserveAspectRatio="xMidYMax slice"><defs><clipPath id="under2"><path d="M-10 376C60 376 90 336 130 336S190 376 230 376S290 316 338 316S400 378 450 378S520 330 566 330S640 378 690 378S780 344 860 344V400H-10Z"/></clipPath></defs><path clip-path="url(#under2)" stroke="#fff" stroke-opacity=".5" stroke-width="3" d="M70 280V400M100 280V400M130 280V400M160 280V400M278 280V400M308 280V400M338 280V400M368 280V400M398 280V400M506 280V400M536 280V400M566 280V400M596 280V400M626 280V400M750 280V400M780 280V400M810 280V400M840 280V400"/><path id="rail" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="6" d="M-10 376C60 376 90 336 130 336S190 376 230 376S290 316 338 316S400 378 450 378S520 330 566 330S640 378 690 378S780 344 860 344"/><path id="ridden" fill="none" stroke="#FFC531" stroke-width="8" d="M-10 376C60 376 90 336 130 336S190 376 230 376S290 316 338 316S400 378 450 378S520 330 566 330S640 378 690 378S780 344 860 344"/><g id="train"></g></svg>
 </div>
-<div id="flash"><svg aria-hidden="true" viewBox="-60 -42 120 50"><path d="M-43 -9L-46 -34M-23 -9L-20 -34M-10 -9L-13 -34M10 -9L13 -34M23 -9L20 -34M43 -9L46 -34" stroke="#18244F" stroke-width="3.5" stroke-linecap="round"/><g fill="#18244F"><circle cx="-33" cy="-17" r="6"/><circle cy="-17" r="6"/><circle cx="33" cy="-17" r="6"/></g><g fill="#C8281F"><rect x="-48" y="-10" width="30" height="16" rx="5"/><rect x="-15" y="-10" width="30" height="16" rx="5"/><rect x="18" y="-10" width="30" height="16" rx="5"/></g></svg><h1></h1><p></p></div>
+<div id="flash"><div class="bits" id="bits"></div>
+<svg class="trainart" aria-hidden="true" viewBox="-60 -42 120 50"><path d="M-43 -9L-46 -34M-23 -9L-20 -34M-10 -9L-13 -34M10 -9L13 -34M23 -9L20 -34M43 -9L46 -34" stroke="#152056" stroke-width="3.5" stroke-linecap="round"/><g fill="#152056"><circle cx="-33" cy="-17" r="6"/><circle cy="-17" r="6"/><circle cx="33" cy="-17" r="6"/></g><g fill="#C8281F"><rect x="-48" y="-10" width="30" height="16" rx="5"/><rect x="-15" y="-10" width="30" height="16" rx="5"/><rect x="18" y="-10" width="30" height="16" rx="5"/></g></svg>
+<svg class="passart" aria-hidden="true" viewBox="0 0 120 80"><circle cx="60" cy="40" r="34" fill="rgba(255,255,255,.22)"/><path d="M36 40h40M64 24l18 16-18 16" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg class="endart" aria-hidden="true" viewBox="0 0 80 70"><path d="M40 6l8 18 20 2-15 13 5 19-18-10-18 10 5-19L12 26l20-2z" fill="#FFC531" stroke="#FFE27A" stroke-width="3"/></svg>
+<h1></h1><p></p></div>
 </main>
 
 <style>
-#over header{background:var(--sun);padding:calc(22px + env(safe-area-inset-top)) 20px 18px;display:flex;align-items:center;gap:18px}
-#over header span{font-size:104px;line-height:.9}
+#over{background:
+  linear-gradient(180deg,#FFF6D2 0%,var(--paper) 180px)}
+#over header{background:linear-gradient(180deg,#FFE27A,#FFC531);padding:calc(22px + env(safe-area-inset-top)) 20px 18px;display:flex;align-items:center;gap:18px;box-shadow:0 8px 0 #D49212}
+#over header span{font-size:104px;line-height:.9;text-shadow:0 4px 0 rgba(255,255,255,.35)}
 #over h1{font-size:29px}
-#lists{padding:0 20px 12px}
-#lists h2{font-size:18px;margin:16px 0 2px}
-#lists div{min-height:44px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:6px 0}
-#lists i{width:14px;height:26px;flex:none;background:var(--c)}
+#lists{padding:8px 16px 12px}
+#lists h2{font-size:18px;margin:16px 4px 8px}
+#lists div{min-height:52px;display:flex;align-items:center;gap:12px;border-bottom:0;padding:8px 12px;margin:0 0 8px;background:#fff;border-radius:14px;box-shadow:0 3px 0 #D5E6F4}
+#lists i{width:12px;height:28px;flex:none;background:var(--c);border-radius:99px}
 #lists b{flex:1;font-size:19px;font-weight:600;line-height:1.2}
-#lists small{font-size:15px;color:#4A5474}
-#over .bar{border:0;justify-items:center;gap:2px}
-#over .big{background:var(--ink);color:#fff}
-#change{height:44px;font-weight:600;font-size:18px;text-decoration:underline;text-underline-offset:3px}
+#lists small{font-size:15px;color:#4A5474;background:#EAF4FC;border-radius:999px;padding:4px 10px}
+#over .bar{border:0;justify-items:center;gap:8px}
+#over .big{background:linear-gradient(180deg,#3A4A8C,#152056);color:#fff;box-shadow:0 6px 0 #0C1438,0 12px 20px rgba(21,32,86,.18)}
+#over .big:active{box-shadow:0 3px 0 #0C1438}
+#change{height:44px;font-weight:700;font-size:18px;text-decoration:none;padding:0 16px;border-radius:12px;background:#EAF4FC}
 </style>
 <main id="over" class="app" hidden>
 <header><span class="sign" id="score">0</span><h1 id="scoreWord">rides guessed</h1></header>
@@ -170,27 +256,27 @@ button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulati
 {
 // Ride lists. A leading "-" means the ride starts unchecked.
 const PARKS = [
-  { id: 'mm', name: 'Magic Mountain', short: 'Magic Mountain', c: '#C8281F',
+  { id: 'mm', name: 'Magic Mountain', short: 'Magic Mountain', c: '#E23B32',
     coasters: ['X2', 'Tatsu', 'Twisted Colossus', 'Goliath', 'Full Throttle', 'West Coast Racers', 'Wonder Woman: Flight of Courage', 'Viper', 'The Riddler’s Revenge', 'Scream!', 'Batman: The Ride', 'Ninja', 'Revolution', 'Apocalypse', 'Gold Rusher'],
     rides: ['Lex Luthor: Drop of Doom', 'CraZanity', 'Justice League: Battle for Metropolis', 'Jet Stream', 'Roaring Rapids', 'Teen Titans Turbo Spin', 'Swashbuckler', 'Buccaneer', 'Jammin’ Bumpers', 'Grand Carousel', '-Dive Devil', '-Pacific Speedway'],
     kids: ['Road Runner Express', 'Canyon Cruiser', 'Daffy’s Forest Four-Wheelers', 'Funny Flyers', 'Looney Ballooneys', 'Merrie Melodies Merrie Go Round', 'Sylvester’s Pounce and Bounce', 'Taz’s Tasmanian Train Tours', 'Camp Bus'] },
-  { id: 'kbf', name: 'Knott’s Berry Farm', short: 'Knott’s', c: '#7A2459',
+  { id: 'kbf', name: 'Knott’s Berry Farm', short: 'Knott’s', c: '#C42B7A',
     coasters: ['GhostRider', 'HangTime', 'Xcelerator', 'Silver Bullet', 'MonteZOOMa: The Forbidden Fortress', 'Jaguar!', 'Pony Express', 'Sierra Sidewinder', 'Coast Rider'],
     rides: ['Timber Mountain Log Ride', 'Calico Mine Ride', 'Calico River Rapids', 'Knott’s Bear-y Tales: Return to the Fair', 'Supreme Scream', 'Sol Spin', 'La Revolución', 'Los Voladores', 'Dragon Swing', 'Hat Dance', 'Carrusel de California', 'Pacific Scrambler', 'Surfside Gliders', 'Wheeler Dealer Bumper Cars', 'Wipeout'],
     kids: ['Snoopy’s Tenderpaw Twister Coaster', 'Balloon Race', 'Camp Snoopy’s Off-Road Rally', 'Charlie Brown’s Kite Flyer', 'Flying Ace', 'Grand Sierra Railroad', 'Linus Launcher', 'Pig Pen’s Mud Buggies', 'Rapid River Run', 'Sally’s Swing Along'] },
-  { id: 'cp', name: 'Cedar Point', short: 'Cedar Point', c: '#1D4FB8',
+  { id: 'cp', name: 'Cedar Point', short: 'Cedar Point', c: '#2F6BFF',
     coasters: ['Steel Vengeance', 'Millennium Force', 'Maverick', 'Top Thrill 2', 'Siren’s Curse', 'Raptor', 'GateKeeper', 'Valravn', 'Magnum XL-200', 'Rougarou', 'Gemini', 'Iron Dragon', 'Wild Mouse', 'Corkscrew', 'Blue Streak', 'Cedar Creek Mine Ride'],
     rides: ['Power Tower', 'WindSeeker', 'MaXair', 'Skyhawk', 'Pipe Scream', 'Thunder Canyon', 'Cedar Downs Racing Derby', 'Giant Wheel', 'Sky Ride', 'Cedar Point & Lake Erie Railroad', 'Lake Erie Eagles', 'Matterhorn', 'Super Himalaya', 'Troika', 'Calypso', 'Ocean Motion', 'Wave Swinger', 'Atomic Scrambler', 'Dodgem', 'Cadillac Cars', 'Midway Carousel', '-SlingShot'],
     kids: ['Woodstock Express', 'Wilderness Run', '4x4’s', 'Balloon Race', 'Camp Bus', 'Charlie Brown’s Wind-Up', 'Dune Buggies', 'Flying Ace Balloon Race', 'Helicopters', 'Kiddy Kingdom Carousel', 'Kite Eating Tree', 'Linus’ Beetle Bugs', 'Motorcycles', 'Mustangs', 'Peanuts 500', 'Peanuts Road Rally', 'Police Cars', 'Red Baron', 'Rock, Spin & Turn', 'Roto Whip', 'Sky Fighters', 'Snoopy’s Deep Sea Divers', 'Snoopy’s Express Railroad', 'Snoopy’s Space Race', 'Space Age', 'Woodstock’s Airmail', 'Woodstock’s Whirlybirds'] },
-  { id: 'wof', name: 'Worlds of Fun, Kansas City', short: 'Worlds of Fun', c: '#0B7346',
+  { id: 'wof', name: 'Worlds of Fun, Kansas City', short: 'Worlds of Fun', c: '#12A35A',
     coasters: ['Mamba', 'Prowler', 'Zambezi Zinger', 'Timber Wolf', 'Patriot', 'Spinning Dragons', 'Boomerang'],
     rides: ['Detonator', 'SteelHawk', 'Viking Voyager', 'Fury of the Nile', 'Zulu', 'Sea Dragon', 'Nordic Chaser', 'Bamboozler', 'Cyclone Sam’s', 'Mustang Runner', 'Fjörd Fjärlane', 'Flying Dutchman', 'Scandi Scrambler', 'Autobahn', 'Le TaxiTour', 'Skyliner', 'Grand Carrousel', 'Worlds of Fun Railroad', '-RipCord'],
     kids: ['Beagle Brigade Airfield', 'Camp Bus', 'Charlie Brown’s Windup', 'Flying Ace Balloon Race', 'Kite Eating Tree', 'Linus Launcher', 'Lucy’s Tugboat', 'Peanuts 500', 'Peanuts Road Rally', 'Sally’s Swing Set', 'Snoopy vs. Red Baron', 'Snoopy’s Junction', 'Snoopy’s Rocket Express', 'Snoopy’s Space Buggies', 'Woodstock Gliders', 'Woodstock Whirlybirds'] },
-  { id: 'stl', name: 'Six Flags St. Louis', short: 'St. Louis', c: '#0A6C7D',
+  { id: 'stl', name: 'Six Flags St. Louis', short: 'St. Louis', c: '#12A0B5',
     coasters: ['The Boss', 'American Thunder', 'Screamin’ Eagle', 'Mr. Freeze: Reverse Blast', 'Batman: The Ride', 'Ninja', 'Pandemonium', 'River King Mine Train', 'Boomerang', 'Rookie Racer'],
     rides: ['Thunder River', 'Log Flume', 'Justice League: Battle for Metropolis', 'SkyScreamer', 'Joker: Carnival of Chaos', 'Catwoman Whip', 'Supergirl: Sky Flyer', 'Fireball', 'Spinsanity', 'Shazam!', 'Colossus', 'Buccaneer', 'Grand Ole Carousel', 'Tommy G. Robertson Railroad'],
     kids: ['Bugs Bunny Ranger Pilots', 'Daffy Duck Stars on Parade', 'Elmer Fudd Weather Balloons', 'Foghorn Leghorn National Park Railway', 'Marvin the Martian Camp Invasion', 'Taz’s Twisters', 'Tweety Twee House', 'Yosemite Sam Tugboat Tailspin'] },
-  { id: 'tex', name: 'Six Flags Over Texas', short: 'Texas', c: '#B84A0A',
+  { id: 'tex', name: 'Six Flags Over Texas', short: 'Texas', c: '#F07820',
     coasters: ['New Texas Giant', 'Titan', 'Tormenta Rampaging Run', 'Mr. Freeze', 'Batman: The Ride', 'The Joker', 'Aquaman: Power Wave', 'Judge Roy Scream', 'Runaway Mountain', 'Runaway Mine Train', 'Pandemonium', '-Shock Wave'],
     rides: ['Superman: Tower of Power', 'Texas SkyScreamer', 'Riddler Revenge', 'Roaring Rapids', 'El Aserradero Log Flume', 'Pirates of Speelunker Cave', 'Justice League: Battle for Metropolis', 'Catwoman Whip', 'Gunslinger', 'El Sombrero', 'Rodeo', 'Sidewinder', 'Batwing', 'La Fiesta de las Tazas', 'Oil Derrick', 'Silver Star Carousel', 'Six Flags & Texas Railroad', '-Dive Bomber Alley', '-Six Flags Speedway'],
     kids: ['Mini Mine Train', 'Wile E. Coyote’s Grand Canyon Blaster', 'Boot Scootin’', 'Bugs Bunny Cloud Bouncer', 'Caddo Lake Barge', 'Cloud Bouncer', 'Daffy Duck Bucket Blasters', 'Dino Off-Road Adventure', 'Marvin the Martian Space Rockets', 'Speedy Gonzales’ Truckin’ Across America', 'Sylvester and Tweety Pounce and Bounce', 'Taz Tornado Swings'] }
@@ -216,6 +302,17 @@ const picked = (p) => allRides(p).filter((r) => r.on);
 const parkOn = (p) => !S.parksOff.includes(p.id) && picked(p).length > 0;
 
 const show = (id) => { for (const m of ['home', 'edit', 'stage', 'over']) $(m).hidden = m !== id; scrollTo(0, 0); };
+const paintScore = () => { const n = (G.got || []).length; if ($('scoreChip')) $('scoreChip').textContent = 'Got it ' + n; };
+const burst = (kind) => {
+  const box = $('bits'); if (!box) return;
+  box.innerHTML = '';
+  if (calm.matches || kind === 'no') return;
+  const colors = kind === 'end' ? ['#FFC531', '#FF4D5A', '#1ED6A0', '#fff', '#2F6BFF'] : ['#152056', '#FF4D5A', '#fff', '#1ED6A0', '#2F6BFF'];
+  box.innerHTML = Array.from({ length: 28 }, (_, i) => {
+    const left = 4 + (i * 13) % 92, dx = ((i % 7) - 3) * 28, delay = (i % 8) * 0.03;
+    return `<i style="left:${left}%;background:${colors[i % colors.length]};--dx:${dx}px;animation-delay:${delay}s"></i>`;
+  }).join('');
+};
 
 // ---- home
 const home = () => {
@@ -341,6 +438,7 @@ const start = () => {
   wakeAudio();
   G.timers.forEach(clearTimeout); G.timers = [];
   G.phase = 'probe'; G.got = []; G.passed = []; G.card = null; G.still = 0;
+  paintScore();
   keepAwake();
   const fresh = pool.filter((r) => !S.seen.includes(r.key)), old = pool.filter((r) => S.seen.includes(r.key));
   G.deck = [...shuffle(fresh), ...shuffle(old)];
@@ -369,6 +467,9 @@ const next = () => {
   $('play').style.setProperty('--c', r.park.c);
   $('pName').textContent = r.park.short;
   $('name').firstElementChild.textContent = r.name;
+  $('name').firstElementChild.style.animation = 'none';
+  void $('name').firstElementChild.offsetWidth;
+  $('name').firstElementChild.style.animation = '';
   face('play'); fit();
 };
 const fit = () => {
@@ -380,13 +481,21 @@ const mark = (yes) => {
   if (G.phase !== 'play') return;
   const r = G.card;
   (yes ? G.got : G.passed).push(r); G.card = null;
+  paintScore();
   G.phase = 'flash'; G.flashAt = performance.now();
   yes ? SND.yes() : SND.no();
   try { navigator.vibrate?.(yes ? 80 : [40, 60, 40]); } catch (e) {}
   splash(yes ? 'yes' : 'no', yes ? 'Got it!' : 'Pass', yes ? r.name : 'It was ' + r.name);
   if (G.tap) later(() => { if (G.phase === 'flash') next(); }, 900);
 };
-const splash = (cls, h, p) => { $('flash').className = cls; $('flash').querySelector('h1').textContent = h; $('flash').querySelector('p').textContent = p; face('flash'); };
+const splash = (cls, h, p) => {
+  const flash = $('flash');
+  flash.className = cls;
+  flash.querySelector('h1').textContent = h;
+  flash.querySelector('p').textContent = p;
+  for (const el of flash.querySelectorAll('h1,svg')) { el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; }
+  burst(cls); face('flash');
+};
 const finish = (why) => {
   if (G.phase === 'done' || G.phase === 'off') return;
   G.timers.forEach(clearTimeout); G.timers = [];
@@ -413,7 +522,7 @@ addEventListener('keydown', (e) => { if (G.phase === 'play' && e.key === 'ArrowR
 
 // ---- the train is the timer
 const rail = $('rail'), LEN = rail.getTotalLength();
-$('train').innerHTML = '<g><circle cy="-17" r="5" fill="#fff"/><rect x="-12" y="-16" width="24" height="13" rx="4" fill="#FFC531"/></g>'.repeat(3);
+$('train').innerHTML = '<g><circle cy="-18" r="5.5" fill="#fff"/><rect x="-13" y="-17" width="26" height="14" rx="4" fill="#FFC531"/><rect x="-13" y="-8" width="26" height="4" rx="1" fill="#E23B32"/></g>'.repeat(3);
 $('ridden').style.strokeDasharray = LEN;
 const drive = (f) => {
   const at = 48 + f * (LEN - 66);
