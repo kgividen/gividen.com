@@ -42,6 +42,8 @@ button,input{font:inherit;color:inherit}
 button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:3px solid #39F6FF;outline-offset:2px;box-shadow:0 0 0 5px #120826}
 [hidden]{display:none!important}
+#iosHaptic{position:fixed;left:-40px;top:-40px;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none;z-index:-1}
+#iosHaptic input{position:absolute;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}
 .app{position:relative;z-index:1;max-width:480px;height:100dvh;max-height:100dvh;margin:0 auto;background:var(--paper);display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 0 0 1px rgba(57,246,255,.35),0 0 40px rgba(255,60,172,.22);overflow:auto}
 @media (min-width:720px){
   body{padding:10px 0}
@@ -251,6 +253,7 @@ button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulati
 <svg class="endart" aria-hidden="true" viewBox="0 0 80 70"><path d="M40 6l8 18 20 2-15 13 5 19-18-10-18 10 5-19L12 26l20-2z" fill="#39F6FF" stroke="#F7FBFF" stroke-width="3"/></svg>
 <h1></h1><p></p></div>
 </main>
+<label id="iosHaptic" aria-hidden="true"><input type="checkbox" switch tabindex="-1" aria-hidden="true"></label>
 
 <style>
 #over{background:#120826}
@@ -426,7 +429,19 @@ $('add').onsubmit = (e) => {
 };
 $('back').onclick = $('done').onclick = () => { home(); show('home'); };
 
-// ---- sound and screen
+// ---- sound, haptics, and screen
+const haptic = (kind) => {
+  if (!S.sound) return;
+  try {
+    if (typeof navigator.vibrate === 'function') {
+      navigator.vibrate(kind === 'yes' ? [40, 60, 40] : kind === 'no' ? [120] : 30);
+      return;
+    }
+  } catch (e) {}
+  const tick = () => { try { $('iosHaptic')?.click(); } catch (e) {} };
+  tick();
+  if (kind === 'yes') setTimeout(tick, 80);
+};
 let ac = null;
 const wakeAudio = () => { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); } catch (e) {} };
 const beep = (f, at, len, type = 'triangle') => {
@@ -536,7 +551,7 @@ const mark = (yes) => {
   paintScore();
   G.phase = 'flash'; G.flashAt = performance.now();
   yes ? SND.yes() : SND.no();
-  try { navigator.vibrate?.(yes ? 80 : [40, 60, 40]); } catch (e) {}
+  haptic(yes ? 'yes' : 'no');
   splash(yes ? 'yes' : 'no', yes ? 'Got it!' : 'Pass', yes ? r.name : 'It was ' + r.name);
   if (G.tap) later(() => { if (G.phase === 'flash') next(); }, 900);
 };
@@ -551,7 +566,7 @@ const splash = (cls, h, p) => {
 const finish = (why) => {
   if (G.phase === 'done' || G.phase === 'off') return;
   G.timers.forEach(clearTimeout); G.timers = [];
-  G.phase = 'done'; SND.end();
+  G.phase = 'done'; SND.end(); haptic('end');
   splash('end', why, G.got.length === 1 ? '1 ride guessed' : G.got.length + ' rides guessed');
   $('flash').querySelector('h1').style.fontSize = why.length > 11 ? 'min(8cqw,20cqh)' : '';
   later(results, 1800);
