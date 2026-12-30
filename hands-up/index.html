@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Hands Up!</title>
-<meta name="description" content="A family guessing game about the roller coasters and rides at six theme parks.">
+<meta name="description" content="A family guessing game about the roller coasters and rides at six theme parks, plus sea creatures.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#120826">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -111,7 +111,9 @@ button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulati
 .lead{padding:8px 20px 4px}
 .lead h2{font-size:19px;color:#fff}
 .lead p{color:#C9F6FF;font-weight:600}
-#parks{display:grid;gap:4px;padding:0 12px}
+.split{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.split button{flex:none;height:44px;font-weight:700;padding:0 14px;border-radius:999px;background:#1C1236;color:#39F6FF;border:1px solid #39F6FF}
+.cats{display:grid;gap:4px;padding:0 12px}
 .park{display:flex;color:#fff;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(0,0,0,.25)),#1A1033;border:2px solid var(--c);border-radius:16px;overflow:hidden;box-shadow:0 0 14px color-mix(in srgb,var(--c) 55%,transparent);transition:transform .12s ease,filter .12s ease}
 .park:hover{filter:brightness(1.04)}
 .park .go{flex:1;text-align:left;padding:6px 0 6px 16px;min-height:44px}
@@ -149,8 +151,10 @@ button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulati
 <h1>Hands Up!</h1>
 <p>Guess the ride from our 2026 parks</p>
 </header>
-<div class="lead"><h2>Parks in this round</h2><p>Tap a park to choose its rides</p></div>
-<div id="parks"></div>
+<div class="lead split"><div><h2>Parks in this round</h2><p>Tap a park to choose its rides</p></div><button id="allParks">Uncheck all</button></div>
+<div id="parks" class="cats"></div>
+<div class="lead"><h2>More to guess</h2></div>
+<div id="more" class="cats"></div>
 <div class="opts">
 <div class="row"><b>Round</b><div class="seg" id="secs" role="group" aria-label="Round length"><button data-s="60">60 sec</button><button data-s="90">90 sec</button><button data-s="120">2 min</button></div></div>
 <div class="row"><p id="tiltNote">Checking for tilt…</p><button class="pill" id="sound">Sound</button></div>
@@ -177,7 +181,7 @@ button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulati
 .bar form button:active{transform:translateY(2px);box-shadow:0 0 8px #FF3CAC}
 </style>
 <main id="edit" class="app" hidden>
-<header><button id="back">All parks</button><h1 id="eName"></h1><p>Uncheck anything your family didn’t ride</p></header>
+<header><button id="back">All categories</button><h1 id="eName"></h1><p id="eTip"></p></header>
 <div id="rides"></div>
 <div class="bar"><form id="add"><input id="newRide" aria-label="Add a ride" placeholder="Add a ride we missed" maxlength="50" autocomplete="off" enterkeyhint="done"><button>Add</button></form><button class="big" id="done">Done</button></div>
 </main>
@@ -274,7 +278,7 @@ button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulati
 <main id="over" class="app" hidden>
 <header><span class="sign" id="score">0</span><h1 id="scoreWord">rides guessed</h1></header>
 <div id="lists"></div>
-<div class="bar"><button class="big" id="again">Next guesser</button><button id="change">Change parks</button></div>
+<div class="bar"><button class="big" id="again">Next guesser</button><button id="change">Change categories</button></div>
 </main>
 <video id="awake" playsinline loop aria-hidden="true" tabindex="-1" style="position:fixed;left:0;bottom:0;width:1px;height:1px;opacity:.01;pointer-events:none" src="data:video/mp4;base64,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AAAKsQAACtIAAAr+AAALKgAAC1cAAAuFAAALsQAAC9kAAAwGAAAAGnNncGQBAAAAcm9sbAAAAAIAAAAB//8AAAAcc2JncAAAAAByb2xsAAAAAQAAAFAAAAABAAAAYnVkdGEAAABabWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAbWRpcmFwcGwAAAAAAAAAAAAAAAAtaWxzdAAAACWpdG9vAAAAHWRhdGEAAAABAAAAAExhdmY2MC4xNi4xMDEAAAAIZnJlZQAABJptZGF0AAACtwYF//+z3EXpvebZSLeWLNgg2SPu73gyNjQgLSBjb3JlIDE2NCByMzEwOCAzMWUxOWY5IC0gSC4yNjQvTVBFRy00IEFWQyBjb2RlYyAtIENvcHlsZWZ0IDIwMDMtMjAyMyAtIGh0dHA6Ly93d3cudmlkZW9sYW4ub3JnL3gyNjQuaHRtbCAtIG9wdGlvbnM6IGNhYmFjPTEgcmVmPTEgZGVibG9jaz0xOjA6MCBhbmFseXNlPTB4MzoweDMgbWU9aGV4IHN1Ym1lPTIgcHN5PTEgcHN5X3JkPTEuMDA6MC4wMCBtaXhlZF9yZWY9MCBtZV9yYW5nZT0xNiBjaHJvbWFfbWU9MSB0cmVsbGlzPTAgOHg4ZGN0PTEgY3FtPTAgZGVhZHpvbmU9MjEsMTEgZmFzdF9wc2tpcD0xIGNocm9tYV9xcF9vZmZzZXQ9MCB0aHJlYWRzPTEgbG9va2FoZWFkX3RocmVhZHM9MSBzbGljZWRfdGhyZWFkcz0wIG5yPTAgZGVjaW1hdGU9MSBpbnRlcmxhY2VkPTAgYmx1cmF5X2NvbXBhdD0wIHN0aXRjaGFibGU9MSBjb25zdHJhaW5lZF9pbnRyYT0wIGJmcmFtZXM9MyBiX3B5cmFtaWQ9MiBiX2FkYXB0PTEgYl9iaWFzPTAgZGlyZWN0PTEgd2VpZ2h0Yj0xIG9wZW5fZ29wPTAgd2VpZ2h0cD0xIGtleWludD0yNTAga2V5aW50X21pbj0xIHNjZW5lY3V0PTQwIGludHJhX3JlZnJlc2g9MCByY19sb29rYWhlYWQ9MTAgcmM9Y3JmIG1idHJlZT0xIGNyZj0yMy4wIHFjb21wPTAuNjAgcXBtaW49MCBxcG1heD02OSBxcHN0ZXA9NCBpcF9yYXRpbz0xLjQwIGFxPTE6MS4wMACAAAAAEmWIhAAa/+z/wlX/2PZEor//8QAAAAhBmiQYg1/+8N4CAExhdmM2MC4zMS4xMDIAAjBADgAAAAhBnkJCDP+MgQEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHAAAACAGeYUQY/5KAARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcAAAAIAZ5jRBj/koEBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwAAAAlBmmg0TEGf/vEBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwAAAApBnoZFESwZ/4yBARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcAAAAIAZ6lRBj/koEBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHAAAACAGep0QY/5KAARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcAAAAJQZqpNExBj/7wARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAH"></video>
 
@@ -305,9 +309,18 @@ const PARKS = [
   { id: 'tex', name: 'Six Flags Over Texas', short: 'Texas', c: '#FF9A3D',
     coasters: ['New Texas Giant', 'Titan', 'Tormenta Rampaging Run', 'Mr. Freeze', 'Batman: The Ride', 'The Joker', 'Aquaman: Power Wave', 'Judge Roy Scream', 'Runaway Mountain', 'Runaway Mine Train', 'Pandemonium', '-Shock Wave'],
     rides: ['Superman: Tower of Power', 'Texas SkyScreamer', 'Riddler Revenge', 'Roaring Rapids', 'El Aserradero Log Flume', 'Pirates of Speelunker Cave', 'Justice League: Battle for Metropolis', 'Catwoman Whip', 'Gunslinger', 'El Sombrero', 'Rodeo', 'Sidewinder', 'Batwing', 'La Fiesta de las Tazas', 'Oil Derrick', 'Silver Star Carousel', 'Six Flags & Texas Railroad', '-Dive Bomber Alley', '-Six Flags Speedway'],
-    kids: ['Mini Mine Train', 'Wile E. Coyote’s Grand Canyon Blaster', 'Boot Scootin’', 'Bugs Bunny Cloud Bouncer', 'Caddo Lake Barge', 'Cloud Bouncer', 'Daffy Duck Bucket Blasters', 'Dino Off-Road Adventure', 'Marvin the Martian Space Rockets', 'Speedy Gonzales’ Truckin’ Across America', 'Sylvester and Tweety Pounce and Bounce', 'Taz Tornado Swings'] }
+    kids: ['Mini Mine Train', 'Wile E. Coyote’s Grand Canyon Blaster', 'Boot Scootin’', 'Bugs Bunny Cloud Bouncer', 'Caddo Lake Barge', 'Cloud Bouncer', 'Daffy Duck Bucket Blasters', 'Dino Off-Road Adventure', 'Marvin the Martian Space Rockets', 'Speedy Gonzales’ Truckin’ Across America', 'Sylvester and Tweety Pounce and Bounce', 'Taz Tornado Swings'] },
+  // startOff: a phone that has never seen this category begins with it unchecked
+  { id: 'sea', name: 'Sea creatures', short: 'Sea creatures', c: '#A98BFF', more: true, startOff: true,
+    one: 'creature', many: 'creatures', tip: 'Uncheck anything you don’t want to play',
+    groups: [['fish', 'Sharks, rays and fish'], ['swim', 'Mammals, birds and reptiles'], ['shell', 'Other sea life']],
+    fish: ['Great White Shark', 'Hammerhead Shark', 'Whale Shark', 'Manta Ray', 'Stingray', 'Clownfish', 'Blue Tang', 'Pufferfish', 'Swordfish', 'Anglerfish', 'Seahorse', 'Moray Eel', 'Barracuda', 'Lionfish', 'Flying Fish', 'Tuna'],
+    swim: ['Blue Whale', 'Humpback Whale', 'Orca', 'Beluga Whale', 'Narwhal', 'Dolphin', 'Seal', 'Sea Lion', 'Walrus', 'Manatee', 'Sea Otter', 'Penguin', 'Sea Turtle'],
+    shell: ['Octopus', 'Giant Squid', 'Cuttlefish', 'Jellyfish', 'Crab', 'Hermit Crab', 'Horseshoe Crab', 'Lobster', 'Shrimp', 'Starfish', 'Sea Urchin', 'Sea Anemone', 'Sea Cucumber', 'Sand Dollar', 'Clam', 'Oyster', 'Coral'] }
 ];
-const GROUPS = [['coasters', 'Roller coasters'], ['rides', 'Other rides'], ['kids', 'Kiddie rides'], ['mine', 'Added by you']];
+const RIDE_GROUPS = [['coasters', 'Roller coasters'], ['rides', 'Other rides'], ['kids', 'Kiddie rides']];
+const groupsOf = (p) => [...(p.groups || RIDE_GROUPS), ['mine', 'Added by you']];
+const word = (p, n) => (n === 1 ? p?.one || 'ride' : p?.many || 'rides');
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -315,15 +328,16 @@ const CHECK = '<span class="box"><svg viewBox="0 0 20 20" aria-hidden="true"><pa
 
 // ---- saved choices (this phone only)
 const KEY = 'hands-up-v1';
-let S = { parksOff: [], pick: {}, mine: {}, sec: 60, sound: true, seen: [] };
+let S = { parksOff: [], pick: {}, mine: {}, sec: 60, sound: true, seen: [], met: [] };
 try { S = { ...S, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+for (const p of PARKS) if (p.startOff && !S.met.includes(p.id)) { S.met = [...S.met, p.id]; S.parksOff = [...S.parksOff, p.id]; }
 
 const ridesOf = (p, g) => (g === 'mine' ? S.mine[p.id] || [] : p[g]).map((raw) => {
   const name = raw.replace(/^-/, ''), key = p.id + '|' + name;
   return { name, key, park: p, on: S.pick[key] ?? (g !== 'kids' && !(g !== 'mine' && raw[0] === '-')) };
 });
-const allRides = (p) => GROUPS.flatMap(([g]) => ridesOf(p, g));
+const allRides = (p) => groupsOf(p).flatMap(([g]) => ridesOf(p, g));
 const picked = (p) => allRides(p).filter((r) => r.on);
 const parkOn = (p) => !S.parksOff.includes(p.id) && picked(p).length > 0;
 
@@ -371,18 +385,22 @@ const burst = (kind) => {
 
 // ---- home
 const home = () => {
-  $('parks').innerHTML = PARKS.map((p) => {
+  const row = (p) => {
     const r = picked(p), on = parkOn(p);
-    return `<div class="park${on ? '' : ' off'}" style="--c:${p.c}"><button class="go" data-edit="${p.id}"><b>${esc(p.name)}</b><span>${r.length ? r.length + (r.length === 1 ? ' ride: ' : ' rides: ') + esc(r.slice(0, 4).map((x) => x.name).join(', ')) : 'No rides picked'}</span></button><button class="tog" data-tog="${p.id}" aria-pressed="${on}" aria-label="Include ${esc(p.name)}">${CHECK}</button></div>`;
-  }).join('');
+    return `<div class="park${on ? '' : ' off'}" style="--c:${p.c}"><button class="go" data-edit="${p.id}"><b>${esc(p.name)}</b><span>${r.length ? r.length + ' ' + word(p, r.length) + ': ' + esc(r.slice(0, 4).map((x) => x.name).join(', ')) : 'No ' + word(p, 0) + ' picked'}</span></button><button class="tog" data-tog="${p.id}" aria-pressed="${on}" aria-label="Include ${esc(p.name)}">${CHECK}</button></div>`;
+  };
+  const parks = PARKS.filter((p) => !p.more);
+  $('parks').innerHTML = parks.map(row).join('');
+  $('more').innerHTML = PARKS.filter((p) => p.more).map(row).join('');
+  $('allParks').textContent = parks.every(parkOn) ? 'Uncheck all' : 'Check all';
   for (const b of $('secs').children) b.setAttribute('aria-pressed', +b.dataset.s === S.sec);
   $('sound').setAttribute('aria-pressed', S.sound);
   $('sound').textContent = S.sound ? 'Sound on' : 'Sound off';
   const any = PARKS.some(parkOn);
   $('start').disabled = !any;
-  $('start').textContent = any ? 'Start round' : 'Pick a park';
+  $('start').textContent = any ? 'Start round' : 'Pick a category';
 };
-$('parks').onclick = (e) => {
+$('parks').onclick = $('more').onclick = (e) => {
   const b = e.target.closest('button');
   if (!b) return;
   if (b.dataset.edit) return openPark(b.dataset.edit);
@@ -392,14 +410,19 @@ $('parks').onclick = (e) => {
   save(); home();
   document.querySelector(`[data-tog="${id}"]`).focus({ preventScroll: true });
 };
+$('allParks').onclick = () => {
+  const ids = PARKS.filter((p) => !p.more).map((p) => p.id), off = PARKS.filter((p) => !p.more).every(parkOn);
+  S.parksOff = [...S.parksOff.filter((x) => !ids.includes(x)), ...(off ? ids : [])];
+  save(); home();
+};
 $('secs').onclick = (e) => { const s = +e.target.dataset.s; if (s) { S.sec = s; save(); home(); } };
 $('sound').onclick = () => { S.sound = !S.sound; save(); home(); if (S.sound) { wakeAudio(); beep(880, 0, .12); } };
 
 // ---- edit a park
 let cur = null;
-const openPark = (id) => { cur = PARKS.find((p) => p.id === id); $('edit').style.setProperty('--c', cur.c); $('eName').textContent = cur.name; drawRides(); show('edit'); };
+const openPark = (id) => { cur = PARKS.find((p) => p.id === id); $('edit').style.setProperty('--c', cur.c); $('eName').textContent = cur.name; $('eTip').textContent = cur.tip || 'Uncheck anything your family didn’t ride'; $('newRide').placeholder = `Add a ${word(cur, 1)} we missed`; $('newRide').setAttribute('aria-label', `Add a ${word(cur, 1)}`); drawRides(); show('edit'); };
 const drawRides = () => {
-  $('rides').innerHTML = GROUPS.map(([g, label]) => {
+  $('rides').innerHTML = groupsOf(cur).map(([g, label]) => {
     const r = ridesOf(cur, g);
     if (!r.length) return '';
     return `<div class="grp"><h2>${label}</h2><button data-all="${g}">${r.every((x) => x.on) ? 'Uncheck all' : 'Check all'}</button></div>` +
@@ -529,7 +552,7 @@ const countdown = (n) => {
 const go = () => { SND.go(); G.end = performance.now() + S.sec * 1000; G.last = -1; next(); requestAnimationFrame(clock); };
 const next = () => {
   const r = G.deck.shift();
-  if (!r) return finish('That’s every ride!');
+  if (!r) return finish('That’s every one!');
   G.card = r; G.phase = 'play'; S.seen.push(r.key); save();
   $('play').style.setProperty('--c', r.park.c);
   $('pName').textContent = r.park.short;
@@ -563,11 +586,16 @@ const splash = (cls, h, p) => {
   for (const el of flash.querySelectorAll('h1,svg')) { el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; }
   burst(cls); face('flash');
 };
+// "7 rides guessed" or "7 creatures guessed"; a mixed round says "7 cards guessed"
+const guessed = () => {
+  const n = G.got.length, all = [...G.got, ...G.passed, ...(G.card ? [G.card] : [])], kinds = new Set(all.map((x) => word(x.park, 1)));
+  return (kinds.size > 1 ? (n === 1 ? 'card' : 'cards') : word(all[0]?.park, n)) + ' guessed';
+};
 const finish = (why) => {
   if (G.phase === 'done' || G.phase === 'off') return;
   G.timers.forEach(clearTimeout); G.timers = [];
   G.phase = 'done'; SND.end(); haptic('end');
-  splash('end', why, G.got.length === 1 ? '1 ride guessed' : G.got.length + ' rides guessed');
+  splash('end', why, G.got.length + ' ' + guessed());
   $('flash').querySelector('h1').style.fontSize = why.length > 11 ? 'min(8cqw,20cqh)' : '';
   later(results, 1800);
 };
@@ -575,7 +603,7 @@ const results = () => {
   G.phase = 'off'; letSleep();
   $('flash').querySelector('h1').style.fontSize = '';
   $('score').textContent = G.got.length;
-  $('scoreWord').textContent = G.got.length === 1 ? 'ride guessed' : 'rides guessed';
+  $('scoreWord').textContent = guessed();
   const sec = (h, a) => a.length ? `<h2>${h}</h2>` + a.map((r) => `<div style="--c:${r.park.c}"><i></i><b>${esc(r.name)}</b><small>${esc(r.park.short)}</small></div>`).join('') : '';
   $('lists').innerHTML = sec('Got it', G.got) + sec('Passed', G.passed) + sec('Time ran out on', G.card ? [G.card] : []);
   show('over');
