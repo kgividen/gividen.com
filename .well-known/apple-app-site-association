@@ -4,6 +4,10 @@
       {
         "appIDs": ["CKBRKJ257J.com.netsmartcompany.myBudget"],
         "components": [{ "/": "/plaid/*" }]
+      },
+      {
+        "appIDs": ["CKBRKJ257J.com.netsmartcompany.MyMoney"],
+        "components": [{ "/": "/mymoney/plaid*" }]
       }
     ]
   }
